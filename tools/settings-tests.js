@@ -298,7 +298,7 @@ const reload = async p => { await p.reload(); await p.waitForTimeout(300); await
   console.log('[정보] 개인정보·문의·평가하기');
   {
     const { ctx, p } = await open(browser);
-    let r = await p.evaluate(() => { show('settings'); return [...document.querySelectorAll('#settingsList [data-key]')].map(e => e.dataset.key); });
+    let r = await p.evaluate(() => { APP_INFO.PRIVACY_URL = ''; show('settings'); return [...document.querySelectorAll('#settingsList [data-key]')].map(e => e.dataset.key); });
     ok(!r.includes('privacy') && !r.includes('contact') && !r.includes('rate') && !r.includes('dailyReminder'), '빈 값·웹: 개인정보·문의·평가하기·알림 숨김', r);
     r = await p.evaluate(() => { APP_INFO.PRIVACY_URL = 'https://example.com/p'; APP_INFO.CONTACT_EMAIL = 'a@example.com'; APP_INFO.PLAY_STORE_URL = 'https://play.google.com/x'; renderSettings(); return [...document.querySelectorAll('#settingsList [data-key]')].map(e => e.dataset.key); });
     ok(r.includes('privacy') && r.includes('contact') && !r.includes('rate'), '값을 채우면 개인정보·문의 보임, 웹이라 평가하기는 숨김', r);

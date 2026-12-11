@@ -38,7 +38,7 @@ const CONFIG = {
     "NICK_MIN": 2,
     "NICK_MAX": 12,
     "GOOGLE": false,
-    "SHARE_URL": "",
+    "SHARE_URL": "https://jaehun-213.github.io/flowcraft/",
     "REDIRECT_URL": ""
   }
 };

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowcraft 계정 삭제 / Delete account</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #0f2233; color: #e8f1f7; }
+  main { max-width: 460px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { line-height: 1.6; color: #c3d4e0; }
+  .card { background: #173247; border-radius: 14px; padding: 18px; margin-top: 18px; }
+  label { display: block; font-size: 14px; margin: 10px 0 6px; }
+  input { width: 100%; box-sizing: border-box; font-size: 17px; padding: 12px; border-radius: 10px; border: 1px solid #3c6380; background: #0f2233; color: #fff; }
+  button { width: 100%; min-height: 48px; margin-top: 14px; font-size: 16px; font-weight: 700; border: 0; border-radius: 10px; background: #3aa0e0; color: #fff; cursor: pointer; }
+  button.danger { background: #d9534f; }
+  button:disabled { opacity: .45; cursor: default; }
+  .msg { min-height: 1.4em; margin-top: 10px; font-size: 14px; color: #ffd27a; }
+  .ok { color: #8fe3a0; }
+  .hide { display: none; }
+  a { color: #7cc7f5; }
+  .lang { float: right; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="lang" href="#" id="langBtn">English</a>
+  <h1 id="t-title">Flowcraft 계정 삭제</h1>
+  <p id="t-intro">게임 계정과 서버에 저장된 모든 정보(닉네임, 게임 기록, 친구, 순위 점수, 신고 기록)를 지웁니다. 되돌릴 수 없습니다. 기기에 저장된 게임 기록은 남습니다.</p>
+
+  <div class="card" id="step1">
+    <label for="email" id="t-email">계정 이메일 주소</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email">
+    <button id="sendBtn">로그인 코드 받기</button>
+    <div class="msg" id="msg1"></div>
+  </div>
+
+  <div class="card hide" id="step2">
+    <label for="code" id="t-code">메일로 받은 6자리 코드</label>
+    <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+    <button id="verifyBtn">확인</button>
+    <div class="msg" id="msg2"></div>
+  </div>
+
+  <div class="card hide" id="step3">
+    <p id="t-who"></p>
+    <label for="confirm" id="t-confirm">지우려면 "삭제"를 입력하세요</label>
+    <input id="confirm" autocomplete="off">
+    <button class="danger" id="deleteBtn" disabled>계정 영구 삭제</button>
+    <div class="msg" id="msg3"></div>
+  </div>
+
+  <div class="card hide" id="done"><p class="ok" id="t-done">계정과 서버의 모든 정보를 지웠어요.</p></div>
+
+  <p style="margin-top:28px;font-size:13px"><a href="privacy.html" id="t-privacy">개인정보 처리방침</a><span id="contactLine"></span></p>
+</main>
+<script>
+const SITE = { url: '{{SUPABASE_URL}}', key: '{{SUPABASE_KEY}}', contact: '{{CONTACT_EMAIL}}' };
+const T = {
+  ko: { title: 'Flowcraft 계정 삭제', intro: document.getElementById('t-intro').textContent, email: '계정 이메일 주소', send: '로그인 코드 받기',
+    sent: '코드를 보냈어요. 메일함(스팸함 포함)을 확인하세요.', code: '메일로 받은 6자리 코드', verify: '확인', who: e => `${e} 계정으로 로그인했어요.`,
+    confirm: '지우려면 "삭제"를 입력하세요', del: '계정 영구 삭제', done: '계정과 서버의 모든 정보를 지웠어요.', privacy: '개인정보 처리방침',
+    badEmail: '이메일 주소를 확인해 주세요.', badCode: '코드가 맞지 않거나 시간이 지났어요.', fail: '잠시 뒤 다시 해 주세요.', contact: ' · 문의: ', word: '삭제', lang: 'English' },
+  en: { title: 'Delete your Flowcraft account', intro: 'This deletes your game account and everything stored on our server (nickname, progress, friends, ranking scores, reports). It cannot be undone. Progress saved on your device stays.',
+    email: 'Account email address', send: 'Send sign-in code', sent: 'Code sent. Check your inbox (and spam folder).', code: '6-digit code from the email', verify: 'Confirm',
+    who: e => `Signed in as ${e}.`, confirm: 'Type "delete" to confirm', del: 'Delete account permanently', done: 'Your account and all server data were deleted.',
+    privacy: 'Privacy policy', badEmail: 'Please check the email address.', badCode: 'The code is wrong or expired.', fail: 'Please try again in a moment.', contact: ' · Contact: ', word: 'delete', lang: '한국어' }
+};
+let lang = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+if (/[?&]lang=en/.test(location.search)) lang = 'en';
+let token = null, who = '';
+const $ = id => document.getElementById(id);
+function paint() {
+  const t = T[lang]; document.documentElement.lang = lang;
+  $('t-title').textContent = t.title; $('t-intro').textContent = t.intro; $('t-email').textContent = t.email; $('sendBtn').textContent = t.send;
+  $('t-code').textContent = t.code; $('verifyBtn').textContent = t.verify; $('t-confirm').textContent = t.confirm; $('deleteBtn').textContent = t.del;
+  $('t-done').textContent = t.done; $('t-privacy').textContent = t.privacy; $('langBtn').textContent = t.lang;
+  $('t-who').textContent = who ? t.who(who) : '';
+  $('contactLine').textContent = SITE.contact && !SITE.contact.startsWith('{{') ? t.contact + SITE.contact : '';
+  checkConfirm();
+}
+async function call(path, body, auth) {
+  const h = { 'Content-Type': 'application/json', apikey: SITE.key };
+  h.Authorization = 'Bearer ' + (auth || SITE.key);
+  const r = await fetch(SITE.url + path, { method: 'POST', headers: h, body: JSON.stringify(body) });
+  let data = null; try { data = await r.json(); } catch (_) {}
+  return { ok: r.ok, status: r.status, data };
+}
+function checkConfirm() {
+  const v = $('confirm').value.trim().toLowerCase();
+  $('deleteBtn').disabled = !(v === '삭제' || v === 'delete');
+}
+$('langBtn').onclick = e => { e.preventDefault(); lang = lang === 'ko' ? 'en' : 'ko'; paint(); };
+$('confirm').oninput = checkConfirm;
+$('sendBtn').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('msg1').textContent = T[lang].badEmail; return; }
+  $('sendBtn').disabled = true;
+  try {
+    // 새 계정은 만들지 않음 (create_user false): 계정이 없으면 메일도 가지 않음
+    const r = await call('/auth/v1/otp', { email, create_user: false });
+    $('msg1').textContent = T[lang].sent;
+    $('step2').classList.remove('hide'); $('code').focus();
+    if (!r.ok && r.status >= 500) $('msg1').textContent = T[lang].fail;
+  } catch (_) { $('msg1').textContent = T[lang].fail; }
+  setTimeout(() => { $('sendBtn').disabled = false; }, 30000);
+};
+$('verifyBtn').onclick = async () => {
+  const email = $('email').value.trim(), code = $('code').value.trim();
+  $('verifyBtn').disabled = true;
+  try {
+    const r = await call('/auth/v1/verify', { email, token: code, type: 'email' });
+    if (r.ok && r.data && r.data.access_token) {
+      token = r.data.access_token; who = email;
+      $('step1').classList.add('hide'); $('step2').classList.add('hide'); $('step3').classList.remove('hide'); paint();
+    } else $('msg2').textContent = T[lang].badCode;
+  } catch (_) { $('msg2').textContent = T[lang].fail; }
+  $('verifyBtn').disabled = false;
+};
+$('deleteBtn').onclick = async () => {
+  $('deleteBtn').disabled = true;
+  try {
+    const r = await call('/functions/v1/delete-account', { confirm: $('confirm').value.trim() }, token);
+    if (r.ok && r.data && r.data.ok) { $('step3').classList.add('hide'); $('done').classList.remove('hide'); token = null; return; }
+  } catch (_) {}
+  $('msg3').textContent = T[lang].fail; checkConfirm();
+};
+paint();
+</script>
+</body>
+</html>
