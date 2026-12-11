@@ -1,0 +1,19 @@
+# 비밀 값: 절대 커밋하지 않음
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/functions/.env
+supabase/.temp/
+supabase/.branches/
+# 개인 문서·큰 그림·백업 (프로젝트 폴더에만 둠)
+게임 기획서.txt
+작업 규칙.txt
+uploads/
+backups/
+screenshots/
+docs/themes-*/
+docs/settings-v0.8.0/
+docs/merge-wing-fix/
+docs/test-shots/
+node_modules/
