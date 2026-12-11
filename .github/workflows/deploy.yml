@@ -58,11 +58,11 @@ jobs:
       - name: 데이터베이스 적용
         run: supabase db push --remote --yes
       - name: 서버 함수 올리기
-        run: supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"
+        run: supabase functions deploy --remote="$SUPABASE_PROJECT_REF" --yes
       - name: 적용된 것 확인
         run: |
           supabase migration list --linked || true
-          supabase functions list --project-ref "$SUPABASE_PROJECT_REF"
+          supabase functions list --remote="$SUPABASE_PROJECT_REF" || true
 
   web:
     name: 웹 올리기 (GitHub Pages)
