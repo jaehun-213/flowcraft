@@ -2119,7 +2119,8 @@ const Net = (() => {
   const base = () => String(C.SUPABASE_URL || '').replace(/\/+$/, '');
   const configured = () => !!(C.SUPABASE_URL && C.SUPABASE_KEY);
   // Claude 미리보기(아티팩트)는 외부 서버 접속이 막혀 있음
-  const sandboxed = () => { try { return !!window.claude || /claudeusercontent\.com$|claude\.ai$/.test(location.hostname); } catch (e) { return false; } };
+  // Claude 미리보기(아티팩트)처럼 다른 페이지 안에 끼워져 열리면 외부 접속이 막혀 있으므로 온라인 화면을 숨김
+  const sandboxed = () => { try { return !!window.claude || /claudeusercontent\.com$|claude\.ai$|claude\.site$/.test(location.hostname) || window.top !== window.self; } catch (e) { return true; } };
   const enabled = () => configured() && typeof fetch === 'function';
   function load() { try { session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { session = null; } }
   function store(s) { session = s; try { if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_KEY); } catch (e) {} }
