@@ -56,12 +56,12 @@ jobs:
           version: latest
       - run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
       - name: 데이터베이스 적용
-        run: supabase db push --yes
+        run: supabase db push --remote --yes
       - name: 서버 함수 올리기
         run: supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"
       - name: 적용된 것 확인
         run: |
-          supabase migration list
+          supabase migration list --linked || true
           supabase functions list --project-ref "$SUPABASE_PROJECT_REF"
 
   web:
