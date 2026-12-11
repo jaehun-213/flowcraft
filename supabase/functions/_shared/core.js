@@ -11,7 +11,33 @@ const CONFIG = {
   "VALVE_MAX_PASSES": 10,
   "STARS3_MAX_FLOWS": 1,
   "STARS2_MAX_FLOWS": 3,
-  "HINT_STAR_CAP": 2
+  "HINT_STAR_CAP": 2,
+  "ONLINE": {
+    "SUPABASE_URL": "",
+    "SUPABASE_KEY": "",
+    "LEAGUE_COINS": [
+      10,
+      6,
+      3
+    ],
+    "LEAGUE_MIN_PLAYERS": 3,
+    "MAX_FRIENDS": 50,
+    "REQUEST_DAYS": 7,
+    "RENAME_DAYS": 30,
+    "REPORT_HIDE": 3,
+    "SUBMIT_PER_MIN": 20,
+    "MIN_TIME_MS": 3000,
+    "SUBMIT_GRACE_SEC": 120,
+    "RANK_CACHE_SEC": 30,
+    "SYNC_RETRY_SEC": [
+      5,
+      30,
+      120,
+      600
+    ],
+    "NICK_MIN": 2,
+    "NICK_MAX": 12
+  }
 };
 // ==ENGINE START==
 // 물 흐름 엔진 (중력식 단면, 칸 단위 합산): 화면과 상관없는 순수 계산. 게임, 편집기, 풀이 검사기, 생성기가 같이 쓴다.

@@ -1,0 +1,1 @@
+-- (seed 는 로컬 테스트용. 운영 금칙어는 migrations/20261211000200_banned_words.sql)

@@ -538,6 +538,23 @@ const CONFIG = {
   DRAGON_HEAD: 'B',             // 용의 둥지 머리 안 (A 금속 공예형, B 채색화형: 재훈 님 선택 2026-12-09 크게 키운 뒤, C 문양형)
   DRAGON_HEAD_SCALE: 0.0135,    // 용 머리 크기 (머리 그림 200x120 → 판 칸 단위, 0.0135 = 칸 2.7개 너비). 샘 노즐은 늘 머리 위에 그려짐
   DRAGON_ENTER_SEC: 1.2,        // 용의 둥지 입장 연출 시간 (같은 판을 다시 하면 생략)            // 1초 평균이 이보다 낮으면 배경 입자 절반
+  // ---- 온라인 (로그인·친구·순위). 로그인하지 않아도 게임은 모두 그대로 동작 ----
+  ONLINE: {
+    SUPABASE_URL: '',           // Supabase 프로젝트 주소 (https://xxxx.supabase.co). 비어 있으면 온라인 기능을 숨김
+    SUPABASE_KEY: '',           // 공개 키(Publishable key, sb_publishable_...)만! 비밀 키(secret, service_role)는 절대 넣지 않음
+    LEAGUE_COINS: [10, 6, 3],   // 주간 친구 리그 1·2·3위 코인 (서버 app_config 의 league_coins 와 같게)
+    LEAGUE_MIN_PLAYERS: 3,      // 배지·코인을 주는 최소 참가자 수
+    MAX_FRIENDS: 50,            // 친구 최대 수
+    REQUEST_DAYS: 7,            // 보낸 친구 요청이 자동 취소되는 날 수
+    RENAME_DAYS: 30,            // 닉네임 바꾸기 간격(일)
+    REPORT_HIDE: 3,             // 신고 몇 번이면 닉네임을 숨기고 새로 정하게
+    SUBMIT_PER_MIN: 20,         // 서버가 1분에 받는 점수 제출 최대 수
+    MIN_TIME_MS: 3000,          // 이보다 빨리 푼 제출은 거절(ms)
+    SUBMIT_GRACE_SEC: 120,      // 자정 직전에 풀고 보내는 사이 날짜가 바뀌면 이만큼 봐 줌(초)
+    RANK_CACHE_SEC: 30,         // 순위 화면은 이 시간 동안 다시 불러오지 않음
+    SYNC_RETRY_SEC: [5, 30, 120, 600], // 올리기 실패 시 다시 시도하는 간격(초). 마지막 값 계속
+    NICK_MIN: 2, NICK_MAX: 12,  // 닉네임 길이
+  },
   SAVE_KEY: 'mulgil_save_v2',   // 저장 이름 (바꾸면 기록이 새로 시작됨). 규칙이 바뀌어 v2 로 새로 시작
 };
 

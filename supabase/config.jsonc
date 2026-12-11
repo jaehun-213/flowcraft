@@ -186,11 +186,11 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://127.0.0.1:3000",
+    "site_url": "http://127.0.0.1:8080/game.html",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    "additional_redirect_urls": ["http://127.0.0.1:8080/**", "http://localhost:8080/**"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -228,7 +228,7 @@
 
     "rate_limit": {
       // Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-      "email_sent": 2,
+      "email_sent": 1000,
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
       "sms_sent": 30,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
@@ -236,9 +236,9 @@
       // Number of sessions that can be refreshed in a 5 minute interval per IP address.
       "token_refresh": 150,
       // Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
-      "sign_in_sign_ups": 30,
+      "sign_in_sign_ups": 1000,
       // Number of OTP / Magic link verifications that can be made in a 5 minute interval per IP address.
-      "token_verifications": 30,
+      "token_verifications": 1000,
       // Number of Web3 logins that can be made in a 5 minute interval per IP address.
       "web3": 30
     },
@@ -282,13 +282,11 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // 로그인 메일: 6자리 코드 + 링크 (앱에서는 코드 입력이 편함)
+      "template": {
+        "magic_link": { "subject": "Flowcraft 로그인 코드 / Sign-in code", "content_path": "./supabase/templates/magic_link.html" },
+        "confirmation": { "subject": "Flowcraft 로그인 코드 / Sign-in code", "content_path": "./supabase/templates/confirmation.html" }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {
@@ -494,5 +492,10 @@
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
+  },
+  // 서버 코드: 로그인 확인은 코드 안에서 직접 함 (CORS 미리 묻기 요청이 통과하도록 게이트웨이 검사는 끔)
+  "functions": {
+    "submit-daily": { "verify_jwt": false, "entrypoint": "./functions/submit-daily/index.js" },
+    "delete-account": { "verify_jwt": false, "entrypoint": "./functions/delete-account/index.js" }
   }
 }
