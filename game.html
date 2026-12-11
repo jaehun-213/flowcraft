@@ -1496,6 +1496,83 @@ const Engine = (() => {
   return { forget, TYPES, DIRS, COLORS, SOURCE_AMOUNT, ICE_MELT, EPS, SIDE_Y, key, isTank, tankCap, colorIdx, simulate, solve, difficulty, newKinds, solToPlaced, placedToSol };
 })();
 // ==ENGINE END==
+// ==RULES START==
+// 판정 규칙 (화면과 상관없는 순수 계산): 별 계산, 오늘의 퍼즐 문제 읽기, 배치 검사, 한국 시간 날짜.
+// 브라우저(게임)와 서버(Supabase Edge Function)가 이 코드를 똑같이 쓴다 (node tools/export-shared.js 가 서버용으로 복사).
+const Rules = (() => {
+  const CFG = typeof CONFIG !== 'undefined' ? CONFIG : {};
+  const STARS3 = CFG.STARS3_MAX_FLOWS ?? 1, STARS2 = CFG.STARS2_MAX_FLOWS ?? 3, HINT_CAP = CFG.HINT_STAR_CAP ?? 2;
+  const KST_OFFSET_MIN = 9 * 60; // 순위의 '오늘'은 한국 시간 0시~24시
+  // 별: 물 흘리기 1번 = 3, 3번 이내 = 2, 그 이상 = 1. 힌트를 산 판은 최대 2
+  function stars(flows, hint) {
+    let s = flows <= STARS3 ? 3 : flows <= STARS2 ? 2 : 1;
+    if (hint) s = Math.min(s, HINT_CAP);
+    return s;
+  }
+  // 오늘의 퍼즐 짧은 글자 → 판 데이터 (tools/generate.js 의 encode 와 짝)
+  function decodeDaily(str, id) {
+    const PC = { t: 'trough', s: 'split', m: 'merge', p: 'pump' }, DC = { l: 'left', r: 'right' };
+    const f = str.split('|'), cells = s => s ? s.split(';').map(x => x.split('.').map(Number)) : [];
+    const pcs = s => s ? s.split(';').map(x => { const a = x.split('.'), o = { cell: [+a[0], +a[1]], piece: PC[a[2][0]] }; if (a[2][1]) o.dir = DC[a[2][1]]; return o; }) : [];
+    const [w, hh] = f[0].split(',').map(Number), inv = {};
+    f[5].split(';').filter(Boolean).forEach(x => { const [k, n] = x.split(':'); inv[PC[k]] = +n; });
+    const lv = { id, w, h: hh, sources: f[1].split(';').map(c => ({ col: +c })), pots: f[2].split(';').map(x => { const [c, t] = x.split(':').map(Number); return { col: c, target: t }; }),
+      rocks: cells(f[3]), slots: cells(f[4]), inventory: inv, solution: pcs(f[7]), diff: f[8] === 'h' ? 'hard' : 'medium', tip: null };
+    const fx = pcs(f[6]); if (fx.length) lv.fixed = fx;
+    lv.hintCell = lv.solution[0] ? lv.solution[0].cell : null;
+    return lv;
+  }
+  const dailyId = (date, idx) => 'D' + date.replace(/-/g, '') + '-' + (idx + 1);
+  function dailyLevel(data, date, idx) {
+    const a = data && Object.prototype.hasOwnProperty.call(data, date) ? data[date] : null;
+    if (!a || !Number.isInteger(idx) || idx < 0 || idx >= a.length) return null;
+    return decodeDaily(a[idx], dailyId(date, idx));
+  }
+  // 배치가 판 규칙에 맞는지 (놓는 자리에만, 고정 조각 칸 제외, 보관함 개수 이내, 조각·방향 이름이 맞는지)
+  // sol: [{ cell: [r, c], piece, dir }] (Engine.placedToSol 형식). 맞으면 { ok: true, placed }, 아니면 { ok: false, reason }
+  function checkPlacement(level, sol) {
+    if (!Array.isArray(sol) || sol.length > 64) return { ok: false, reason: 'bad_format' };
+    const slots = new Set((level.slots || []).map(([r, c]) => r + ',' + c));
+    (level.fixed || []).forEach(f => slots.delete(f.cell[0] + ',' + f.cell[1]));
+    const used = {}, placed = {};
+    for (const s of sol) {
+      if (!s || !Array.isArray(s.cell) || s.cell.length !== 2 || !s.cell.every(Number.isInteger)) return { ok: false, reason: 'bad_format' };
+      const k = s.cell[0] + ',' + s.cell[1];
+      if (!slots.has(k)) return { ok: false, reason: 'not_slot' };
+      if (placed[k]) return { ok: false, reason: 'twice' };
+      if (typeof s.piece !== 'string' || !Engine.TYPES.includes(s.piece)) return { ok: false, reason: 'bad_piece' };
+      const dirs = Engine.DIRS[s.piece], dir = s.dir == null ? null : s.dir;
+      if (!dirs.includes(dir)) return { ok: false, reason: 'bad_dir' };
+      used[s.piece] = (used[s.piece] || 0) + 1;
+      if (used[s.piece] > ((level.inventory || {})[s.piece] || 0)) return { ok: false, reason: 'too_many' };
+      placed[k] = { type: s.piece, dir };
+    }
+    return { ok: true, placed };
+  }
+  // 배치 판정: 규칙 검사 + 엔진 계산. { ok, reason, success }
+  function judge(level, sol) {
+    const c = checkPlacement(level, sol);
+    if (!c.ok) return { ok: false, reason: c.reason, success: false };
+    const r = Engine.simulate(level, c.placed);
+    return { ok: true, reason: r.success ? null : 'not_success', success: !!r.success };
+  }
+  // 한국 시간 날짜 'YYYY-MM-DD' (ms = Date.now() 같은 시각)
+  function kstDate(ms) {
+    const d = new Date(ms + KST_OFFSET_MIN * 60000), p = n => String(n).padStart(2, '0');
+    return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+  }
+  function addDays(date, n) {
+    const [y, m, d] = date.split('-').map(Number), t = new Date(Date.UTC(y, m - 1, d + n)), p = v => String(v).padStart(2, '0');
+    return t.getUTCFullYear() + '-' + p(t.getUTCMonth() + 1) + '-' + p(t.getUTCDate());
+  }
+  // 그 날짜가 속한 주의 월요일 (주간 순위배틀: 월요일 0시 ~ 일요일 24시)
+  function weekStart(date) {
+    const [y, m, d] = date.split('-').map(Number), wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = 일요일
+    return addDays(date, -((wd + 6) % 7));
+  }
+  return { stars, decodeDaily, dailyId, dailyLevel, checkPlacement, judge, kstDate, addDays, weekStart, KST_OFFSET_MIN };
+})();
+// ==RULES END==
 if (typeof module !== 'undefined') module.exports = Engine;
 
 /* =====================================================================
@@ -3560,8 +3637,7 @@ function onSuccess(r) {
   G.B.pots.forEach(p => p.okMark.setAttribute('opacity', 1)); // 색약 보조: 체크 표시
   Win.play(G.B, Deco.eq('win').id);
   const tut = isTut(G.level);
-  let stars = G.flows <= CONFIG.STARS3_MAX_FLOWS ? 3 : G.flows <= CONFIG.STARS2_MAX_FLOWS ? 2 : 1;
-  if (G.hintUsed) stars = Math.min(stars, CONFIG.HINT_STAR_CAP);
+  const stars = Rules.stars(G.flows, G.hintUsed); // 별 계산은 Rules (서버와 같은 코드)
   let newBest = false, chapterJustDone = -1, tutJustDone = false, gained = 0;
   if (tut) {
     if (G.level.id === TUTORIALS[TUTORIALS.length - 1].id && !Save.data.tutorialDone) { Save.data.tutorialDone = true; tutJustDone = true; Save.write(); gained = addCoins(CONFIG.START_COINS); }
@@ -3689,19 +3765,7 @@ const Daily = {
   today() { return this.fmt(new Date()); }, // 기기 날짜
   add(s, n) { const [y, m, d] = s.split('-').map(Number); return this.fmt(new Date(y, m - 1, d + n, 12)); },
   unlocked() { return CONFIG.UNLOCK_ALL || chapterDone(CONFIG.DAILY_UNLOCK_ZONE - 1); },
-  // 짧은 글자 → 판 데이터 (tools/generate.js 의 encode 와 짝)
-  decode(str, id) {
-    const PC = { t: 'trough', s: 'split', m: 'merge', p: 'pump' }, DC = { l: 'left', r: 'right' };
-    const f = str.split('|'), cells = s => s ? s.split(';').map(x => x.split('.').map(Number)) : [];
-    const pcs = s => s ? s.split(';').map(x => { const a = x.split('.'), o = { cell: [+a[0], +a[1]], piece: PC[a[2][0]] }; if (a[2][1]) o.dir = DC[a[2][1]]; return o; }) : [];
-    const [w, hh] = f[0].split(',').map(Number), inv = {};
-    f[5].split(';').filter(Boolean).forEach(x => { const [k, n] = x.split(':'); inv[PC[k]] = +n; });
-    const lv = { id, w, h: hh, sources: f[1].split(';').map(c => ({ col: +c })), pots: f[2].split(';').map(x => { const [c, t] = x.split(':').map(Number); return { col: c, target: t }; }),
-      rocks: cells(f[3]), slots: cells(f[4]), inventory: inv, solution: pcs(f[7]), diff: f[8] === 'h' ? 'hard' : 'medium', tip: null };
-    const fx = pcs(f[6]); if (fx.length) lv.fixed = fx;
-    lv.hintCell = lv.solution[0] ? lv.solution[0].cell : null;
-    return lv;
-  },
+  decode(str, id) { return Rules.decodeDaily(str, id); }, // 판 읽기는 Rules (서버와 같은 코드)
   levels(date) {
     if (date in this.cache) return this.cache[date];
     const a = DAILY_DATA[date];
