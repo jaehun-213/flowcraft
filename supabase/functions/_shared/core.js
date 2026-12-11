@@ -2,7 +2,7 @@
 /* eslint-disable */
 // 게임 CONFIG 중 규칙에 쓰이는 값
 const CONFIG = {
-  "VERSION": "0.8.0",
+  "VERSION": "0.9.0",
   "SOURCE_AMOUNT": 8,
   "ICE_MELT": [
     2,

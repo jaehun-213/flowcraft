@@ -540,7 +540,7 @@ body.cb #failText::before { content: '✕ '; color: var(--bad); font-weight: 700
    설정값: 숫자만 바꿔서 게임을 조절할 수 있습니다.
    ===================================================================== */
 const CONFIG = {
-  VERSION: '0.8.0',             // 게임 버전 (타이틀 화면 아래·설정 '버전'에 표시). 앱 포장 때 package.json 의 version 과 같게
+  VERSION: '0.9.0',             // 게임 버전 (타이틀 화면 아래·설정 '버전'에 표시). 앱 포장 때 package.json 의 version 과 같게
   SOURCE_AMOUNT: 8,             // 샘 하나가 떨어뜨리는 물의 양(단위)
   POT_CAPACITY: 8,              // 화분 캡슐이 담을 수 있는 최대 양(단위)
   FLOW_STEP_SEC: 0.15,          // 물 흐름 속도 '보통': 물이 한 칸 떨어지거나 흐르는 데 걸리는 시간(초)
@@ -2242,9 +2242,9 @@ const Online = {
   },
   // 기록을 통째로 바꿈 (이 기기의 설정·화면 위치·적용 중 꾸미기·온라인 정보는 그대로)
   applyRecords(d) {
-    const keep = localOnly(Save.data);
+    const keep = localOnly(Save.data), cl = Save.data.cloud; // 온라인 정보는 같은 물건 그대로 (동기화 중에 잡고 있음)
     Save.data = Object.assign(d, keep);
-    Save.adopt(Save.data); Save.data.cloud = keep.cloud; Save.write();
+    Save.adopt(Save.data); Save.data.cloud = cl; Save.write();
     Deco.applyTheme(); updateCoins();
     if (['chapters', 'stages', 'daily', 'achievements', 'shop', 'title'].includes(current)) show(current);
   },
@@ -2255,21 +2255,21 @@ const Online = {
     if (!this.ready()) return;
     if (this.syncing) { this.again = true; return; }
     this.syncing = true; this.status = 'sync';
-    const c = this.cloud();
+    const cc = () => this.cloud();
     try {
       for (let i = 0; i < 4; i++) {
         const g = await Net.rpc('save_get');
         if (g.data && mode !== 'device') { const m = Merge.records(Save.data, g.data); if (!Merge.same(m, Save.data)) this.applyRecords(m); }
         const gr = await Net.rpc('my_grants'); let got = 0;
         (gr || []).forEach(x => { if (Ledger.add(Save.data, x.id, x.n)) got += x.n; });
-        if (got) { Save.write(); updateCoins(); toastText(OT().leagueCoins(got)); c.dirty = true; }
-        if (g.data && !c.dirty && mode !== 'device' && Merge.same(Save.data, g.data)) { c.rev = g.rev; break; }
+        if (got) { Save.write(); updateCoins(); toastText(OT().leagueCoins(got)); cc().dirty = true; }
+        if (g.data && !cc().dirty && mode !== 'device' && Merge.same(Save.data, g.data)) { cc().rev = g.rev; break; }
         const p = await Net.rpc('save_put', { p_data: Merge.forCloud(Save.data), p_summary: Merge.summary(Save.data, PER_CH, CH_COUNT), p_base_rev: g.rev || 0 });
-        if (p && p.ok) { c.rev = p.rev; c.dirty = false; mode = null; break; }
+        if (p && p.ok) { cc().rev = p.rev; cc().dirty = false; mode = null; break; }
       }
       Save.write(); this.retry = 0; this.status = 'ok';
     } catch (e) {
-      c.dirty = true; Save.write(); this.status = 'fail';
+      cc().dirty = true; Save.write(); this.status = 'fail';
       const R = CONFIG.ONLINE.SYNC_RETRY_SEC; clearTimeout(this.timer);
       this.timer = setTimeout(() => this.sync(), R[Math.min(this.retry++, R.length - 1)] * 1000);
     } finally {
@@ -2729,6 +2729,7 @@ const Save = {
     this.data.equipped = Object.assign(this.fresh().equipped, this.data.equipped);
     for (const k in this.data.equipped) { const it = DECO.items.find(x => x.id === this.data.equipped[k]); if (!it || it.kind !== k || !(it.price === 0 || this.data.ownedItems.includes(it.id))) this.data.equipped[k] = this.fresh().equipped[k]; }
     // 코인 거래 기록이 없는 예전 기록이면 지금까지의 기록으로 만듦 (잔액은 그대로). 잔액 = 거래 합계
+    if (old && (!old.ledger || typeof old.ledger !== 'object' || Array.isArray(old.ledger))) this.data.ledger = null; // fresh() 의 빈 거래 기록이 예전 잔액을 덮지 않게
     if (Ledger.ensure(this.data, deviceId(), decoPrices()) && old) this.write();
   },
   write() { try { localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify(this.data)); } catch (e) {} },
