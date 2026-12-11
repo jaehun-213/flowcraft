@@ -318,6 +318,56 @@ body.cb .potP { stroke-dasharray: .14 .08; }
 body.cb #resultTitle::before { content: '✓ '; color: var(--ok); }
 body.cb #failText::before { content: '✕ '; color: var(--bad); font-weight: 700; }
 @keyframes ribbon { to { stroke-dashoffset: -12; } }
+
+/* ===== 온라인: 순위·친구·계정 ===== */
+#title .tbtn#rankBtn { border-color: rgba(124,242,154,.5); }
+.topbar button.small, button.small { min-width: 44px; padding: 6px 10px; font-size: calc(13px * var(--fs, 1)); }
+.plist { display: flex; flex-direction: column; gap: 6px; }
+.prow { display: flex; align-items: center; gap: 10px; border: 2px solid var(--line); border-radius: var(--r); padding: 6px 10px; min-height: 56px; text-align: left; width: 100%; color: var(--text); background: none; font: inherit; touch-action: pan-y; }
+.prow.me { border-color: var(--ok); background: rgba(124,242,154,.08); }
+.prow .prk { min-width: 26px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--water); }
+.prow .pav, .srow .pav { flex: none; display: flex; }
+.prow .pmid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pnm { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.pnm .pn, .srow .sn > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ptag { color: var(--text2); font-size: calc(12px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
+.psub { font-size: calc(12px * var(--fs, 1)); color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pval { flex: none; font-weight: 700; color: var(--ok); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pval .btns { display: flex; gap: 6px; }
+.medal { flex: none; vertical-align: middle; }
+.rhead { font-size: calc(13px * var(--fs, 1)); color: var(--text2); padding: 2px 2px 4px; }
+.rmine { border: 2px solid var(--ok); border-radius: var(--r); padding: 8px 12px; color: var(--ok); font-weight: 700; }
+.empty { text-align: center; color: var(--text2); padding: 22px 8px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.fhint { font-size: calc(12px * var(--fs, 1)); color: var(--text2); line-height: 1.4; }
+.fhint.center { text-align: center; margin-top: 8px; }
+.codebox { border: 2px solid var(--water); border-radius: var(--r); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.codebox .cl { font-size: calc(12px * var(--fs, 1)); color: var(--text2); }
+.codebox .code { font-size: calc(30px * var(--fs, 1)); letter-spacing: 6px; font-family: ui-monospace, monospace; color: var(--water); user-select: text; -webkit-user-select: text; }
+.codebox .row, .addrow { display: flex; gap: 8px; width: 100%; }
+.codebox .row button { flex: 1; }
+.addrow input { flex: 1; min-width: 0; min-height: 44px; background: var(--bg); color: var(--text); border: 2px solid var(--line); border-radius: var(--r); padding: 6px 10px; font: inherit; font-family: ui-monospace, monospace; letter-spacing: 3px; text-transform: uppercase; }
+.rrank { font-weight: 700; color: var(--water); min-height: 4px; font-size: calc(15px * var(--fs, 1)); }
+#dlg input[type=email] { width: 100%; min-height: 44px; background: var(--bg); color: var(--text); border: 2px solid var(--line); border-radius: var(--r); padding: 8px; font: inherit; font-size: calc(16px * var(--fs, 1)); }
+#dlg #loginCode { letter-spacing: 6px; font-size: calc(20px * var(--fs, 1)); text-align: center; font-family: ui-monospace, monospace; }
+#dlg .step2 { display: flex; flex-direction: column; gap: 8px; }
+#dlg .chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: calc(15px * var(--fs, 1)); cursor: pointer; }
+#dlg .chk input { width: 22px; height: 22px; accent-color: var(--water); }
+#dlg .flabel { font-size: calc(13px * var(--fs, 1)); color: var(--text2); margin-top: 4px; }
+#dlg .linkbtn { border: 0; padding: 0 2px; min-height: 32px; text-decoration: underline; text-align: left; color: var(--water); }
+#dlg .gbtn { border-color: #DCE6F0; }
+#dlg .col { display: flex; flex-direction: column; gap: 8px; }
+#dlg .sum3 { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; font-size: calc(14px * var(--fs, 1)); border: 2px solid var(--line); border-radius: var(--r); padding: 10px 12px; }
+#dlg .sum3 b { color: var(--water); text-align: right; font-variant-numeric: tabular-nums; }
+#dlg .sum3 b.sh { color: var(--text2); font-size: calc(12px * var(--fs, 1)); }
+.avpick { display: flex; flex-wrap: wrap; gap: 6px; }
+.avpick .avb { padding: 2px; min-width: 48px; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+.avpick .avb[aria-checked="true"] { border-color: var(--water); background: rgba(62,230,208,.14); }
+.bigav { display: flex; justify-content: center; }
+.wkdate { text-align: center; color: var(--text2); font-size: calc(13px * var(--fs, 1)); }
+.wkbig { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; }
+.wkbig b { font-size: calc(24px * var(--fs, 1)); color: var(--water); }
+.wkbig span { color: var(--text2); }
+.wkcoins { text-align: center; color: var(--ok); font-weight: 800; font-size: calc(18px * var(--fs, 1)); }
 </style>
 </head>
 <body>
@@ -348,6 +398,7 @@ body.cb #failText::before { content: '✕ '; color: var(--bad); font-weight: 700
     <h1 data-t="gameName"></h1>
     <button class="tbtn primary" data-act="start" data-t="start"></button>
     <button class="tbtn" data-act="daily" id="dailyBtn"></button>
+    <button class="tbtn" data-act="rank" id="rankBtn"></button>
     <button class="tbtn" data-act="shop" data-t="shop"></button>
     <button class="tbtn" data-act="achievements" data-t="achievements"></button>
     <button class="tbtn" data-act="settings" data-t="settings"></button>
@@ -399,6 +450,19 @@ body.cb #failText::before { content: '✕ '; color: var(--bad); font-weight: 700
     <div class="sgrid2" id="shopGrid"></div>
   </section>
 
+  <!-- 순위 (탭 3개) -->
+  <section class="screen" id="rank">
+    <div class="topbar"><button class="back" data-act="back"></button><h2 id="rankTitle"></h2><button class="small" data-act="friends" id="rankFriendsBtn"></button><button class="small refresh" data-act="rankRefresh" aria-label="refresh">↻</button></div>
+    <div class="stabs" id="rankTabs"></div>
+    <div class="list" id="rankList" style="gap:8px"></div>
+  </section>
+
+  <!-- 친구 -->
+  <section class="screen" id="friends">
+    <div class="topbar"><button class="back" data-act="back"></button><h2 id="friendsTitle"></h2></div>
+    <div class="list" id="friendsList" style="gap:8px"></div>
+  </section>
+
   <!-- 6. 업적 -->
   <section class="screen" id="achievements">
     <div class="topbar"><button class="back" data-act="back"></button><h2 data-t="achievements"></h2><span id="achCount" class="muted"></span></div>
@@ -442,6 +506,7 @@ body.cb #failText::before { content: '✕ '; color: var(--bad); font-weight: 700
     <div class="bigstars" id="bigStars"></div>
     <div class="muted" id="resultInfo" style="font-size:calc(13px * var(--fs, 1))"></div>
     <div id="resultCoins" style="font-size:calc(20px * var(--fs, 1));font-weight:700;color:var(--ok);min-height:4px"></div>
+    <div id="resultRank" class="rrank"></div>
     <button class="primary" data-act="next" id="nextBtn" data-t="next"></button>
     <div class="row"><button data-act="retry" data-t="again"></button><button data-act="toList" data-t="list"></button></div>
   </div></div>
@@ -540,8 +605,8 @@ const CONFIG = {
   DRAGON_ENTER_SEC: 1.2,        // 용의 둥지 입장 연출 시간 (같은 판을 다시 하면 생략)            // 1초 평균이 이보다 낮으면 배경 입자 절반
   // ---- 온라인 (로그인·친구·순위). 로그인하지 않아도 게임은 모두 그대로 동작 ----
   ONLINE: {
-    SUPABASE_URL: '',           // Supabase 프로젝트 주소 (https://xxxx.supabase.co). 비어 있으면 온라인 기능을 숨김
-    SUPABASE_KEY: '',           // 공개 키(Publishable key, sb_publishable_...)만! 비밀 키(secret, service_role)는 절대 넣지 않음
+    SUPABASE_URL: 'https://rfjhhtdnyuwszujqjuvj.supabase.co', // Supabase 프로젝트 주소 (https://xxxx.supabase.co). 비어 있으면 온라인 기능을 숨김
+    SUPABASE_KEY: 'sb_publishable_xYz8PdVHtko0r2cNXG5JUA_fK6gjeTR', // 공개 키(Publishable key, sb_publishable_...)만! 비밀 키(secret, service_role)는 절대 넣지 않음
     LEAGUE_COINS: [10, 6, 3],   // 주간 친구 리그 1·2·3위 코인 (서버 app_config 의 league_coins 와 같게)
     LEAGUE_MIN_PLAYERS: 3,      // 배지·코인을 주는 최소 참가자 수
     MAX_FRIENDS: 50,            // 친구 최대 수
@@ -554,6 +619,9 @@ const CONFIG = {
     RANK_CACHE_SEC: 30,         // 순위 화면은 이 시간 동안 다시 불러오지 않음
     SYNC_RETRY_SEC: [5, 30, 120, 600], // 올리기 실패 시 다시 시도하는 간격(초). 마지막 값 계속
     NICK_MIN: 2, NICK_MAX: 12,  // 닉네임 길이
+    GOOGLE: false,              // 구글 로그인 버튼 보이기 (Supabase 에 구글 로그인을 설정한 뒤 true)
+    SHARE_URL: '',              // 친구 코드 공유 링크의 주소 (비면 지금 페이지 주소). 예: https://아이디.github.io/flowcraft/
+    REDIRECT_URL: '',           // 로그인 메일 링크·구글 로그인 뒤 돌아올 주소 (비면 지금 페이지 주소)
   },
   SAVE_KEY: 'mulgil_save_v2',   // 저장 이름 (바꾸면 기록이 새로 시작됨). 규칙이 바뀌어 v2 로 새로 시작
 };
@@ -1590,6 +1658,95 @@ const Rules = (() => {
   return { stars, decodeDaily, dailyId, dailyLevel, checkPlacement, judge, kstDate, addDays, weekStart, KST_OFFSET_MIN };
 })();
 // ==RULES END==
+// ==SYNC START==
+// 코인 거래 기록과 두 기록 합치기 (화면과 상관없는 순수 계산. tests/sync-tests.js 가 Node 에서 바로 시험)
+// - 코인은 잔액을 직접 더하지 않는다. '받음·씀' 거래를 id 로 저장(d.ledger = { 거래id: 양 })하고 잔액 = 합계.
+//   같은 보상은 언제나 같은 id 라서, 두 기기 기록을 합쳐도 두 번 들어가지 않는다.
+//   받음: tut(튜토리얼), st:판:별단계, dq:날짜#번호, db:날짜(3문제 보너스), ach:업적, lg:주(주간 리그)
+//   씀: buy:꾸미기(한 번만 사므로 id 고정), hint:무작위(살 때마다 새 id)
+//   adj:기기:시각 = 거래 기록이 생기기 전 잔액과 맞추는 조정 (예전 힌트 구매 등), fix:… = 합친 뒤 0 미만이 되지 않게 맞춤
+const Ledger = (() => {
+  const CFG = typeof CONFIG !== 'undefined' ? CONFIG : {};
+  const sum = d => { let s = 0; for (const k in d.ledger || {}) s += d.ledger[k]; return Math.round(s); };
+  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  // 거래 기록이 없는 기록(예전 버전·백업 코드)이면 지금까지의 기록으로 거래를 만들고 남는 차이는 adj 하나로
+  function ensure(d, deviceId, prices) {
+    if (d.ledger && typeof d.ledger === 'object' && !Array.isArray(d.ledger)) { d.coins = sum(d); return false; }
+    const L = {}, SC = CFG.STAR_COINS || [0, 1, 2, 4];
+    if (d.tutorialDone) L.tut = CFG.START_COINS ?? 10;
+    for (const id in d.stageCoins || {}) { const v = d.stageCoins[id]; for (let k = 1; k < SC.length; k++) if (SC[k] <= v) L[`st:${id}:${k}`] = SC[k] - SC[k - 1]; }
+    for (const k in d.dailyCoins || {}) { const v = d.dailyCoins[k]; if (!v) continue; if (k.endsWith('#bonus')) L['db:' + k.slice(0, -6)] = v; else L['dq:' + k] = v; }
+    for (const id in d.ach || {}) L['ach:' + id] = CFG.ACHIEVEMENT_COINS ?? 5;
+    (d.ownedItems || []).forEach(id => { const p = (prices || {})[id] || 0; if (p > 0) L['buy:' + id] = -p; });
+    let s = 0; for (const k in L) s += L[k];
+    const rest = Math.round((d.coins || 0) - s);
+    if (rest) L[`adj:${deviceId || 'dev'}:${rid()}`] = rest;
+    d.ledger = L; d.coins = sum(d);
+    return true;
+  }
+  // 거래 넣기. 이미 있는 id 면 아무것도 안 함(false)
+  function add(d, id, n) {
+    if (!d.ledger) d.ledger = {};
+    if (Object.prototype.hasOwnProperty.call(d.ledger, id)) return false;
+    d.ledger[id] = n; d.coins = sum(d);
+    return true;
+  }
+  return { sum, ensure, add, rid };
+})();
+
+const Merge = (() => {
+  const max = (a, b) => Math.max(a || 0, b || 0);
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
+  function stage(a, b) {
+    if (!a) return b; if (!b) return a;
+    const r = { cleared: !!(a.cleared || b.cleared), stars: max(a.stars, b.stars), noHint: !!(a.noHint || b.noHint) };
+    const fl = [a, b].filter(x => x.cleared).map(x => x.minFlows || 0);
+    r.minFlows = fl.length ? Math.min(...fl) : max(a.minFlows, b.minFlows);
+    r.hintUsed = a.cleared && b.cleared ? !!(a.hintUsed && b.hintUsed) : !!(a.cleared ? a.hintUsed : b.hintUsed);
+    return r;
+  }
+  // a = 이 기기(설정·화면 위치·적용 중인 꾸미기·온라인 정보는 a 것), b = 다른 기록(계정 기록)
+  // 클리어·최고 별·최소 물 흘리기·업적·산 꾸미기 = 좋은 쪽, 코인 = 거래 id 로 합친 뒤 다시 계산
+  function records(a, b) {
+    a = a || {}; b = b || {};
+    const d = JSON.parse(JSON.stringify(a));
+    d.tutorialDone = !!(a.tutorialDone || b.tutorialDone);
+    d.stages = {}; new Set([...Object.keys(obj(a.stages)), ...Object.keys(obj(b.stages))]).forEach(id => { d.stages[id] = stage(obj(a.stages)[id], obj(b.stages)[id]); });
+    d.runs = {}; new Set([...Object.keys(obj(a.runs)), ...Object.keys(obj(b.runs))]).forEach(id => {
+      const x = obj(a.runs)[id], y = obj(b.runs)[id];
+      d.runs[id] = !x ? y : !y ? x : { flows: max(x.flows, y.flows), hint: !!(x.hint || y.hint), ms: max(x.ms, y.ms) };
+    });
+    d.ach = Object.assign({}, obj(b.ach), obj(a.ach)); for (const k in obj(b.ach)) if (obj(a.ach)[k]) d.ach[k] = Math.min(a.ach[k], b.ach[k]);
+    d.counters = Object.assign({}, obj(b.counters), obj(a.counters)); for (const k in obj(b.counters)) d.counters[k] = max(obj(a.counters)[k], b.counters[k]);
+    d.daily = {}; new Set([...Object.keys(obj(a.daily)), ...Object.keys(obj(b.daily))]).forEach(dt => {
+      const x = obj(a.daily)[dt] || [], y = obj(b.daily)[dt] || [];
+      d.daily[dt] = [0, 1, 2].map(i => { const s = max(x[i] && x[i].stars, y[i] && y[i].stars); return (x[i] || y[i]) ? { stars: s } : null; });
+    });
+    d.dailyDays = Object.assign({}, obj(b.dailyDays), obj(a.dailyDays));
+    d.bestStreak = max(a.bestStreak, b.bestStreak);
+    ['stageCoins', 'dailyCoins'].forEach(f => { d[f] = Object.assign({}, obj(b[f]), obj(a[f])); for (const k in obj(b[f])) d[f][k] = max(obj(a[f])[k], b[f][k]); });
+    d.ownedItems = [...new Set([...(a.ownedItems || []), ...(b.ownedItems || [])])];
+    d.ledger = Object.assign({}, obj(b.ledger), obj(a.ledger));
+    d.coins = Ledger.sum(d);
+    if (d.coins < 0) { d.ledger['fix:' + Ledger.rid()] = -d.coins; d.coins = 0; }
+    d.coinsVersion = Math.max(a.coinsVersion || 3, b.coinsVersion || 3);
+    return d;
+  }
+  // 올릴 때 빼는 것: 이 기기만의 설정·화면 위치·온라인 정보
+  const LOCAL = ['settings', 'settingsVersion', 'last', 'cloud', 'equipped'];
+  function forCloud(d) { const o = {}; for (const k in d) if (!LOCAL.includes(k)) o[k] = d[k]; return o; }
+  // 두 기록이 같은지 (설정 등 기기 것 제외)
+  const same = (a, b) => JSON.stringify(forCloud(a)) === JSON.stringify(forCloud(b));
+  // 요약 (합치기 화면, 본편 비교): 클리어 판 수, 별, 코인, 꾸미기 수, 깬 구역 수, 업적 수
+  function summary(d, perZone = 10, zones = 10) {
+    let cleared = 0, stars = 0; const z = {};
+    for (const id in obj(d.stages)) { const r = d.stages[id]; if (r && r.cleared) { cleared++; stars += r.stars || 0; const c = +String(id).split('-')[0]; if (c >= 1) z[c] = (z[c] || 0) + 1; } }
+    let zc = 0; for (let c = 1; c <= zones; c++) if ((z[c] || 0) >= perZone) zc++;
+    return { cleared, stars, coins: d.coins || 0, deco: (d.ownedItems || []).length, zones: zc, ach: Object.keys(obj(d.ach)).length, tutorial: !!d.tutorialDone };
+  }
+  return { records, forCloud, same, summary };
+})();
+// ==SYNC END==
 if (typeof module !== 'undefined') module.exports = Engine;
 
 /* =====================================================================
@@ -1857,6 +2014,680 @@ const Backup = {
 };
 // ==BACKUP END==
 
+// ==ONLINE START==
+/* =====================================================================
+   온라인 (로그인·기록 동기화·친구·순위배틀) — 선택 기능. CONFIG.ONLINE 이 비어 있거나 인터넷이 없어도 게임은 그대로.
+   서버: Supabase (supabase/ 폴더). 브라우저에는 공개 키만 있다. 점수는 서버 코드가 다시 계산해 저장한다.
+   ===================================================================== */
+const ONLINE_TEXT = {
+  ko: {
+    account: '계정', rank: '순위', friends: '친구', login: '로그인', logout: '로그아웃', loginTitle: '로그인',
+    loginText: '로그인하면 친구와 순위를 겨루고, 기록을 다른 기기에서도 이어서 할 수 있어요. 로그인하지 않아도 게임은 모두 할 수 있어요.',
+    email: '이메일 주소', sendCode: '로그인 코드 받기', codeSent: e => `${e} 로 6자리 코드를 보냈어요. 메일의 버튼을 눌러도 돼요.`,
+    code: '6자리 코드', verify: '로그인', google: 'Google로 계속하기', badEmail: '이메일 주소를 확인해 주세요', badCode: '코드가 맞지 않거나 시간이 지났어요',
+    netErr: '인터넷에 연결할 수 없어요. 잠시 뒤 다시 해 주세요', sandbox: '이 미리보기 화면에서는 온라인 기능을 쓸 수 없어요. 게임 웹 주소나 앱에서 이용해 주세요.',
+    tooMany: '잠시 뒤 다시 해 주세요 (너무 자주 요청했어요)',
+    firstTitle: '처음 오셨네요', age: '만 14세 이상입니다', privacy: '개인정보 처리방침', nick: '닉네임', nickHint: n => `2~12자, 한글·영문·숫자. 같은 닉네임은 뒤에 #번호가 붙어요`,
+    avatar: '프로필 그림', startOnline: '시작하기', needAge: '만 14세 이상만 로그인할 수 있어요',
+    nickErr: { length: '2~12자로 정해 주세요', chars: '한글·영문·숫자만 쓸 수 있어요', banned: '쓸 수 없는 단어가 들어 있어요', too_soon: '닉네임은 30일에 한 번 바꿀 수 있어요', exists: '이미 프로필이 있어요', nickname_full: '이 닉네임은 자리가 없어요. 다른 닉네임을 써 주세요' },
+    hiddenTitle: '새 닉네임을 정해 주세요', hiddenText: '다른 사람들의 신고로 닉네임이 숨겨졌어요. 새 닉네임을 정하면 다시 보여요.',
+    linkTitle: '기록 연결', linkText: '계정에 이미 기록이 있어요. 어떻게 할까요?', thisDevice: '이 기기', accountRec: '계정',
+    sumCleared: '클리어한 판', sumStars: '별', sumCoins: '코인', sumDeco: '꾸미기',
+    merge: '합치기 (추천)', useAccount: '계정 기록 쓰기', useDevice: '이 기기 기록 쓰기',
+    mergeDesc: '두 기록에서 좋은 쪽을 모두 가져와요. 코인은 같은 보상이 두 번 들어가지 않게 다시 계산해요.',
+    useAccountAsk: '이 기기의 기록이 계정 기록으로 바뀌어요. 계속할까요?', useDeviceAsk: '계정 기록이 이 기기 기록으로 바뀌어요. 계속할까요?',
+    uploaded: '이 기기 기록을 계정에 올렸어요', merged: '기록을 합쳤어요', usedAccount: '계정 기록을 불러왔어요', usedDevice: '이 기기 기록을 계정에 올렸어요',
+    loggedOut: '로그아웃했어요. 이 기기 기록은 그대로 있어요', welcome: n => `${n} 님, 반가워요`,
+    profile: '프로필', changeNick: '닉네임 바꾸기', nextRename: d => `${d}부터 바꿀 수 있어요`, changeAvatar: '프로필 그림', friendCode: '내 친구 코드',
+    deleteAccount: '계정 삭제', deleteTitle: '계정 삭제', deleteText: '삭제하면 닉네임, 친구, 순위, 클라우드 기록이 모두 지워져요. 이 기기의 기록은 남아요.',
+    deleteType: w => `계속하려면 "${w}"를 입력하세요.`, deleteWord: '삭제', deleteBtn: '계정 삭제', deleted: '계정을 삭제했어요',
+    save: '저장', saved: '저장했어요', syncing: '동기화 중…', synced: '동기화됨', syncFail: '연결되면 다시 올려요',
+    rankLoginText: '로그인하면 친구와 순위를 겨룰 수 있어요', tabs: ['오늘', '이번 주 친구', '전체'],
+    todayHead: d => `${d} 오늘의 퍼즐`, weekHead: (a, b) => `${a} ~ ${b}`, weekLeft: s => `남은 시간 ${s}`, noRows: '아직 기록이 없어요. 오늘의 퍼즐을 풀어 보세요!',
+    solved: n => `${n}/3`, flowsTime: (f, s) => `물 ${f}번 · ${s}`, hintMark: '힌트', starsN: n => `별 ${n}`,
+    globalHead: (n) => `이번 주 별 합 상위 100명 · 참가 ${n}명`, myRank: (r, s) => `내 순위 ${r}위 · 별 ${s}`, myRankNone: '이번 주 기록이 없어요', friendMark: '친구',
+    leagueRule: (a, b, c, m) => `일요일 24시에 끝나요. ${m}명 이상이면 1~3위 배지, 코인 ${a}·${b}·${c}`,
+    friendRank: (r, n) => n > 1 ? `친구 중 ${r}위` : '친구 중 1위 (친구를 추가해 보세요)', rankLater: '연결되면 순위에 올려요', rankLogin: '로그인하면 친구와 순위를 겨룰 수 있어요',
+    rankRejected: { not_today: '지난 날짜 문제라 순위에 들어가지 않아요', too_fast: '너무 빨라서 순위에 들어가지 않았어요', duplicate: '이미 순위에 올린 문제예요' },
+    myCode: '내 친구 코드', copyCode: '코드 복사', share: '공유하기', copied: '복사했어요', shareText: c => `Flowcraft에서 같이 순위를 겨뤄요! 친구 코드: ${c}`,
+    addFriend: '친구 추가', codePh: '친구 코드 6자리', find: '찾기', notFound: '그 코드의 사람을 찾을 수 없어요',
+    sendReq: '친구 요청', reqSent: '요청을 보냈어요', becameFriends: '친구가 되었어요', alreadyFriend: '이미 친구예요', itsYou: '내 코드예요',
+    st: { sent: '요청을 보냈어요', received: '나에게 요청을 보냈어요', blocked: '차단한 사람이에요' },
+    received: '받은 요청', sent: '보낸 요청', friendList: (n, m) => `친구 ${n}/${m}`, blockedList: '차단한 사람',
+    accept: '수락', decline: '거절', cancelReq: '취소', unblock: '차단 해제', remove: '친구 삭제', block: '차단', report: '닉네임 신고',
+    expires: d => `${d}일 뒤 자동 취소`, noFriends: '아직 친구가 없어요. 친구 코드를 나눠 보세요',
+    seen: d => d <= 0 ? '오늘 접속' : d === 1 ? '어제 접속' : `${d}일 전 접속`, weekStars: n => `이번 주 별 ${n}`,
+    compareTitle: n => `${n} 님과 비교`, cmp: ['총 별', '깬 구역', '업적'], me: '나',
+    removeAsk: n => `${n} 님을 친구에서 삭제할까요?`, blockAsk: n => `${n} 님을 차단할까요? 친구에서 삭제되고, 서로 요청·순위가 보이지 않아요.`,
+    reportAsk: n => `${n} 님의 닉네임을 신고할까요? 신고가 쌓이면 닉네임이 숨겨져요.`, reported: '신고했어요', blockedMsg: '차단했어요', removedMsg: '삭제했어요',
+    errs: { my_full: '친구가 50명이라 더 추가할 수 없어요', their_full: '상대의 친구가 가득 찼어요', too_many_requests: '보낸 요청이 너무 많아요', not_found: '그 코드의 사람을 찾을 수 없어요', already: '이미 친구예요', self: '내 코드예요', no_request: '요청이 취소되었어요' },
+    weekTitle: '지난주 친구 리그 결과', weekRank: (r, n) => `${n}명 중 ${r}위`, weekNoBadge: m => `참가자가 ${m}명 이상이면 배지를 받아요`, badge: ['금', '은', '동'], weekCoins: n => `코인 +${n}`,
+    leagueCoins: n => `친구 리그 보상 코인 +${n}`, ok: '확인', longPress: '닉네임을 길게 누르면 신고·차단',
+  },
+  en: {
+    account: 'Account', rank: 'Ranking', friends: 'Friends', login: 'Sign in', logout: 'Sign out', loginTitle: 'Sign in',
+    loginText: 'Sign in to compete with friends and continue on other devices. Everything else works without signing in.',
+    email: 'Email address', sendCode: 'Send sign-in code', codeSent: e => `We sent a 6-digit code to ${e}. You can also tap the button in the email.`,
+    code: '6-digit code', verify: 'Sign in', google: 'Continue with Google', badEmail: 'Please check the email address', badCode: 'Wrong or expired code',
+    netErr: "Can't connect to the internet. Please try again later", sandbox: "Online features don't work in this preview. Use the game's web address or app.",
+    tooMany: 'Please wait a moment and try again',
+    firstTitle: 'Welcome', age: 'I am 14 or older', privacy: 'Privacy policy', nick: 'Nickname', nickHint: n => '2-12 letters or digits. Same names get a #number',
+    avatar: 'Profile picture', startOnline: 'Start', needAge: 'You must be 14 or older to sign in',
+    nickErr: { length: 'Use 2-12 characters', chars: 'Letters and digits only', banned: 'Contains a word that is not allowed', too_soon: 'You can change your nickname once every 30 days', exists: 'Profile already exists', nickname_full: 'This nickname is full. Try another' },
+    hiddenTitle: 'Choose a new nickname', hiddenText: 'Your nickname was hidden after reports from other players. Choose a new one to show it again.',
+    linkTitle: 'Link records', linkText: 'This account already has records. What should we do?', thisDevice: 'This device', accountRec: 'Account',
+    sumCleared: 'Stages cleared', sumStars: 'Stars', sumCoins: 'Coins', sumDeco: 'Decorations',
+    merge: 'Merge (recommended)', useAccount: 'Use account records', useDevice: 'Use this device',
+    mergeDesc: 'Keeps the best of both. Coins are recounted so no reward is paid twice.',
+    useAccountAsk: "This device's records will be replaced by the account's. Continue?", useDeviceAsk: "The account's records will be replaced by this device's. Continue?",
+    uploaded: "Uploaded this device's records", merged: 'Records merged', usedAccount: 'Loaded account records', usedDevice: "Uploaded this device's records",
+    loggedOut: 'Signed out. Records on this device are kept', welcome: n => `Welcome, ${n}`,
+    profile: 'Profile', changeNick: 'Change nickname', nextRename: d => `You can change it from ${d}`, changeAvatar: 'Profile picture', friendCode: 'My friend code',
+    deleteAccount: 'Delete account', deleteTitle: 'Delete account', deleteText: 'This deletes your nickname, friends, rankings and cloud records. Records on this device stay.',
+    deleteType: w => `Type "${w}" to continue.`, deleteWord: 'delete', deleteBtn: 'Delete account', deleted: 'Account deleted',
+    save: 'Save', saved: 'Saved', syncing: 'Syncing…', synced: 'Synced', syncFail: 'Will upload when online',
+    rankLoginText: 'Sign in to compete with friends', tabs: ['Today', 'Friends this week', 'Everyone'],
+    todayHead: d => `Daily puzzle ${d}`, weekHead: (a, b) => `${a} - ${b}`, weekLeft: s => `${s} left`, noRows: 'No records yet. Try the daily puzzle!',
+    solved: n => `${n}/3`, flowsTime: (f, s) => `${f} pours · ${s}`, hintMark: 'hint', starsN: n => `${n} stars`,
+    globalHead: n => `Top 100 by stars this week · ${n} players`, myRank: (r, s) => `You: #${r} · ${s} stars`, myRankNone: 'No records this week', friendMark: 'friend',
+    leagueRule: (a, b, c, m) => `Ends Sunday midnight. With ${m}+ players, top 3 get badges and ${a}/${b}/${c} coins`,
+    friendRank: (r, n) => n > 1 ? `#${r} among friends` : '#1 among friends (add some friends!)', rankLater: 'Will be ranked when online', rankLogin: 'Sign in to compete with friends',
+    rankRejected: { not_today: 'Past puzzles are not ranked', too_fast: 'Too fast to be ranked', duplicate: 'Already ranked' },
+    myCode: 'My friend code', copyCode: 'Copy code', share: 'Share', copied: 'Copied', shareText: c => `Compete with me in Flowcraft! Friend code: ${c}`,
+    addFriend: 'Add friend', codePh: '6-character code', find: 'Find', notFound: 'No player with that code',
+    sendReq: 'Send request', reqSent: 'Request sent', becameFriends: 'You are now friends', alreadyFriend: 'Already friends', itsYou: "That's your code",
+    st: { sent: 'Request sent', received: 'Sent you a request', blocked: 'You blocked this player' },
+    received: 'Requests received', sent: 'Requests sent', friendList: (n, m) => `Friends ${n}/${m}`, blockedList: 'Blocked',
+    accept: 'Accept', decline: 'Decline', cancelReq: 'Cancel', unblock: 'Unblock', remove: 'Remove friend', block: 'Block', report: 'Report nickname',
+    expires: d => `Expires in ${d} days`, noFriends: 'No friends yet. Share your friend code',
+    seen: d => d <= 0 ? 'Seen today' : d === 1 ? 'Seen yesterday' : `Seen ${d} days ago`, weekStars: n => `${n} stars this week`,
+    compareTitle: n => `You vs ${n}`, cmp: ['Total stars', 'Zones cleared', 'Achievements'], me: 'Me',
+    removeAsk: n => `Remove ${n} from friends?`, blockAsk: n => `Block ${n}? They will be removed and you won't see each other's requests or rankings.`,
+    reportAsk: n => `Report ${n}'s nickname? Nicknames with several reports are hidden.`, reported: 'Reported', blockedMsg: 'Blocked', removedMsg: 'Removed',
+    errs: { my_full: 'You already have 50 friends', their_full: "Their friend list is full", too_many_requests: 'Too many pending requests', not_found: 'No player with that code', already: 'Already friends', self: "That's your code", no_request: 'The request was cancelled' },
+    weekTitle: "Last week's friend league", weekRank: (r, n) => `#${r} of ${n}`, weekNoBadge: m => `Badges need ${m}+ players`, badge: ['Gold', 'Silver', 'Bronze'], weekCoins: n => `+${n} coins`,
+    leagueCoins: n => `Friend league reward +${n} coins`, ok: 'OK', longPress: 'Long-press a nickname to report or block',
+  },
+};
+const OT = () => ONLINE_TEXT[curLang()] || ONLINE_TEXT.en;
+
+/* ---------- 서버 연결 (Supabase 로그인·데이터베이스·서버 코드). 라이브러리 없이 fetch 만 씀 ---------- */
+const Net = (() => {
+  const C = CONFIG.ONLINE || {};
+  const AUTH_KEY = 'flowcraft_auth';
+  let session = null;
+  const base = () => String(C.SUPABASE_URL || '').replace(/\/+$/, '');
+  const configured = () => !!(C.SUPABASE_URL && C.SUPABASE_KEY);
+  // Claude 미리보기(아티팩트)는 외부 서버 접속이 막혀 있음
+  const sandboxed = () => { try { return !!window.claude || /claudeusercontent\.com$|claude\.ai$/.test(location.hostname); } catch (e) { return false; } };
+  const enabled = () => configured() && typeof fetch === 'function';
+  function load() { try { session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { session = null; } }
+  function store(s) { session = s; try { if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_KEY); } catch (e) {} }
+  function claims(tok) { try { const p = tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(p + '==='.slice((p.length + 3) % 4))))); } catch (e) { return {}; } }
+  function fromToken(d) { const c = claims(d.access_token); return { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (+d.expires_in || 3600) * 1000, uid: c.sub, email: c.email || (d.user && d.user.email) || '' }; }
+  async function raw(path, { method = 'GET', body, auth = true } = {}) {
+    const h = { apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json' };
+    if (auth && session) h.Authorization = 'Bearer ' + session.at;
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(base() + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
+      const txt = await r.text(); let data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+      return { status: r.status, data };
+    } finally { if (tm) clearTimeout(tm); }
+  }
+  let refreshing = null;
+  function refresh() {
+    if (!session) return Promise.resolve(false);
+    if (!refreshing) refreshing = (async () => {
+      const r = await raw('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: session.rt }, auth: false });
+      if (r.status === 200 && r.data && r.data.access_token) { store(fromToken(r.data)); return true; }
+      if (r.status >= 400 && r.status < 500) { store(null); Online.signedOut(); }
+      return false;
+    })().finally(() => { refreshing = null; });
+    return refreshing;
+  }
+  async function req(path, opts) {
+    if (session && session.exp - Date.now() < 60000) await refresh();
+    let r = await raw(path, opts);
+    if (r.status === 401 && session && await refresh()) r = await raw(path, opts);
+    return r;
+  }
+  async function rpc(name, args) {
+    const r = await req('/rest/v1/rpc/' + name, { method: 'POST', body: args || {} });
+    if (r.status >= 200 && r.status < 300) return r.data;
+    const e = new Error('rpc ' + name + ' ' + r.status); e.status = r.status; e.data = r.data; throw e;
+  }
+  const fn = (name, body) => req('/functions/v1/' + name, { method: 'POST', body });
+  const redirectUrl = () => C.REDIRECT_URL || (location.origin + location.pathname);
+  async function sendCode(email) { return raw('/auth/v1/otp?redirect_to=' + encodeURIComponent(redirectUrl()), { method: 'POST', body: { email, create_user: true }, auth: false }); }
+  async function verifyCode(email, token) {
+    const r = await raw('/auth/v1/verify', { method: 'POST', body: { type: 'email', email, token }, auth: false });
+    if (r.status === 200 && r.data && r.data.access_token) { store(fromToken(r.data)); return true; }
+    return false;
+  }
+  function google() { location.href = base() + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirectUrl()); }
+  // 메일 링크·구글 로그인에서 돌아오면 주소 # 뒤에 열쇠가 붙어 옴 → 저장하고 주소를 깨끗이
+  function takeRedirect() {
+    const h = location.hash || '';
+    if (!/access_token=|error_description=|error=/.test(h)) return null;
+    const p = new URLSearchParams(h.slice(1));
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (p.get('access_token')) { store(fromToken({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in') })); return { ok: true }; }
+    return { error: p.get('error_description') || p.get('error') };
+  }
+  async function logout() { try { await raw('/auth/v1/logout', { method: 'POST' }); } catch (e) {} store(null); }
+  load();
+  return { enabled, configured, sandboxed, rpc, fn, sendCode, verifyCode, google, takeRedirect, logout, refresh, session: () => session, redirectUrl, clear: () => store(null) };
+})();
+
+const deviceId = () => { try { let d = localStorage.getItem('flowcraft_device'); if (!d) { d = Ledger.rid(); localStorage.setItem('flowcraft_device', d); } return d; } catch (e) { return 'dev'; } };
+const decoPrices = () => { const o = {}; DECO.items.forEach(it => o[it.id] = it.price); return o; };
+// 코인 받기·쓰기는 모두 거래 id 로 (같은 보상은 한 번만)
+function earn(id, n) { if (!(n > 0) || !Ledger.add(Save.data, id, n)) return 0; Save.write(); updateCoins(); Online.dirty(); return n; }
+function spend(id, n) { if (!(n > 0) || !Ledger.add(Save.data, id, -n)) return false; Save.write(); updateCoins(); Online.dirty(); return true; }
+
+/* ---------- 계정 상태·동기화·점수 제출 ---------- */
+const Online = {
+  profile: null, syncing: false, again: false, timer: 0, retry: 0, lb: {}, pendingFriend: null, status: '',
+  enabled() { return Net.enabled(); },
+  usable() { return Net.enabled() && !Net.sandboxed(); },
+  loggedIn() { return this.usable() && !!Net.session(); },
+  ready() { return this.loggedIn() && !!this.profile && this.cloud().uid === this.profile.id; },
+  cloud() { const d = Save.data; if (!d.cloud || typeof d.cloud !== 'object') d.cloud = { uid: null, rev: 0, dirty: false, outbox: [] }; if (!Array.isArray(d.cloud.outbox)) d.cloud.outbox = []; return d.cloud; },
+  init() {
+    if (!this.usable()) return;
+    const red = Net.takeRedirect();
+    const m = /[?&]friend=([2-9A-HJKMNP-Z]{6})\b/i.exec(location.search);
+    if (m) { this.pendingFriend = m[1].toUpperCase(); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+    window.addEventListener('online', () => { if (this.ready()) { this.sync(); this.flushOutbox(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && this.ready()) { this.sync(); this.flushOutbox(); } }); // 앱을 다시 켤 때
+    if (red && red.error) setTimeout(() => toastText(String(red.error).slice(0, 80)), 1500);
+    if (Net.session()) this.afterLogin();
+    else if (this.pendingFriend) setTimeout(() => { show('friends'); }, 600);
+  },
+  async afterLogin() {
+    let r;
+    try { r = await Net.rpc('my_profile'); }
+    catch (e) { if (e.status === 401) { Net.clear(); this.signedOut(); } return; } // 오프라인: 로그인은 유지, 나중에
+    if (!r || !r.profile) { openFirstLogin(); return; }
+    this.profile = r.profile;
+    if (r.profile.hidden) { openNickname(true); return; }
+    await this.afterProfile();
+  },
+  async afterProfile() {
+    this.refreshUi();
+    if (this.cloud().uid !== this.profile.id) await this.linkRecords();
+    else await this.sync();
+    this.flushOutbox();
+    this.checkWeek();
+    if (this.pendingFriend) { show('friends'); }
+  },
+  signedOut() { this.profile = null; this.lb = {}; this.refreshUi(); },
+  refreshUi() { if (current === 'settings') renderSettings(); if (current === 'title') renderTitle(); if (current === 'rank') renderRank(); if (current === 'friends') renderFriends(); },
+  // 2단계: 첫 로그인(또는 다른 계정) — 계정에 기록이 없으면 올리고, 있으면 고르게
+  async linkRecords() {
+    let g;
+    try { g = await Net.rpc('save_get'); } catch (e) { return; }
+    const c = this.cloud(), uid = this.profile.id;
+    const set = mode => { const cc = this.cloud(); cc.uid = uid; cc.rev = g.rev || 0; cc.dirty = true; Save.write(); return this.sync(mode); };
+    if (!g.data) { await set(); toastText(OT().uploaded); return; }
+    const local = Merge.summary(Save.data), acc = Merge.summary(g.data);
+    if (!local.tutorial && !local.cleared && !local.deco && !Object.keys(Save.data.daily || {}).length) { this.applyRecords(Merge.records(Save.data, g.data)); await set(); toastText(OT().usedAccount); return; } // 이 기기에 기록이 없으면 묻지 않음
+    openLinkChoice(local, acc, async choice => {
+      if (choice === 'merge') { this.applyRecords(Merge.records(Save.data, g.data)); await set(); toastText(OT().merged); }
+      else if (choice === 'account') { this.applyRecords(Merge.records(Object.assign(Merge.forCloud({}), localOnly(Save.data)), g.data)); await set(); toastText(OT().usedAccount); }
+      else { await set('device'); toastText(OT().usedDevice); }
+    });
+    void c;
+  },
+  // 기록을 통째로 바꿈 (이 기기의 설정·화면 위치·적용 중 꾸미기·온라인 정보는 그대로)
+  applyRecords(d) {
+    const keep = localOnly(Save.data);
+    Save.data = Object.assign(d, keep);
+    Save.adopt(Save.data); Save.data.cloud = keep.cloud; Save.write();
+    Deco.applyTheme(); updateCoins();
+    if (['chapters', 'stages', 'daily', 'achievements', 'shop', 'title'].includes(current)) show(current);
+  },
+  dirty() { if (!Save.data) return; const c = this.cloud(); if (!c.uid) return; c.dirty = true; Save.write(); this.syncSoon(); },
+  syncSoon(ms = 1500) { clearTimeout(this.timer); if (this.ready()) this.timer = setTimeout(() => this.sync(), ms); },
+  // 받고 → 합치고 → 올리기. 두 기기가 동시에 올리면 늦은 쪽이 다시 받아 합친 뒤 올림. 실패하면 기기에 남겨 두고 다시 시도
+  async sync(mode) {
+    if (!this.ready()) return;
+    if (this.syncing) { this.again = true; return; }
+    this.syncing = true; this.status = 'sync';
+    const c = this.cloud();
+    try {
+      for (let i = 0; i < 4; i++) {
+        const g = await Net.rpc('save_get');
+        if (g.data && mode !== 'device') { const m = Merge.records(Save.data, g.data); if (!Merge.same(m, Save.data)) this.applyRecords(m); }
+        const gr = await Net.rpc('my_grants'); let got = 0;
+        (gr || []).forEach(x => { if (Ledger.add(Save.data, x.id, x.n)) got += x.n; });
+        if (got) { Save.write(); updateCoins(); toastText(OT().leagueCoins(got)); c.dirty = true; }
+        if (g.data && !c.dirty && mode !== 'device' && Merge.same(Save.data, g.data)) { c.rev = g.rev; break; }
+        const p = await Net.rpc('save_put', { p_data: Merge.forCloud(Save.data), p_summary: Merge.summary(Save.data, PER_CH, CH_COUNT), p_base_rev: g.rev || 0 });
+        if (p && p.ok) { c.rev = p.rev; c.dirty = false; mode = null; break; }
+      }
+      Save.write(); this.retry = 0; this.status = 'ok';
+    } catch (e) {
+      c.dirty = true; Save.write(); this.status = 'fail';
+      const R = CONFIG.ONLINE.SYNC_RETRY_SEC; clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.sync(), R[Math.min(this.retry++, R.length - 1)] * 1000);
+    } finally {
+      this.syncing = false;
+      if (this.again) { this.again = false; this.syncSoon(300); }
+    }
+  },
+  // 5단계: 오늘의 퍼즐 첫 성공을 서버에 제출 (점수가 아니라 배치를 보냄). 오프라인이면 쌓아 두었다가 연결되면 보냄
+  queueDaily(item) {
+    const now = Date.now(), g = CONFIG.ONLINE.SUBMIT_GRACE_SEC * 1000;
+    if (item.date !== Rules.kstDate(now) && item.date !== Rules.kstDate(now - g)) return null; // 지난 날짜(달력)는 순위에 안 들어감
+    const c = this.cloud(); c.outbox = c.outbox.filter(x => !(x.date === item.date && x.idx === item.idx)); c.outbox.push(item); Save.write();
+    return this.flushOutbox(item);
+  },
+  async flushOutbox(target) {
+    if (!this.ready()) return { state: 'later' };
+    const c = this.cloud(), now = Date.now(), g = CONFIG.ONLINE.SUBMIT_GRACE_SEC * 1000, keep = [];
+    let res = { state: 'later' };
+    for (const it of c.outbox.slice()) {
+      if (it.date !== Rules.kstDate(now) && it.date !== Rules.kstDate(now - g)) continue; // 날짜가 지나면 버림
+      let r = null;
+      try { r = await Net.fn('submit-daily', it); } catch (e) { r = null; }
+      const mine = target && it.date === target.date && it.idx === target.idx;
+      if (!r || r.status >= 500 || r.status === 401 || (r.data && r.data.error === 'rate')) { keep.push(it); continue; }
+      if (r.data && r.data.ok) { this.lb = {}; if (mine) res = { state: 'ok', rank: r.data.friend_rank, total: r.data.friend_total, stars: r.data.stars }; }
+      else if (mine) res = { state: 'rejected', error: r.data && r.data.error };
+    }
+    c.outbox = keep; Save.write();
+    if (res.state === 'rejected' && res.error === 'duplicate') { try { const lb = await Net.rpc('lb_daily', { p_date: target.date }); const me = (lb.rows || []).find(x => x.me); if (me) res = { state: 'ok', rank: me.rank, total: lb.rows.length }; } catch (e) {} }
+    return res;
+  },
+  // 7단계: 지난주 리그 결과 창 (한 번만)
+  async checkWeek() {
+    try { const r = await Net.rpc('week_result'); if (r && r.result) openWeekResult(r); } catch (e) {}
+  },
+  // 순위·친구 화면: 30초 동안 다시 불러오지 않음 (무료 한도 아끼기)
+  async cached(key, fnName, args, force) {
+    const hit = this.lb[key], ttl = CONFIG.ONLINE.RANK_CACHE_SEC * 1000;
+    if (!force && hit && Date.now() - hit.at < ttl) return hit.data;
+    const data = await Net.rpc(fnName, args || {});
+    this.lb[key] = { at: Date.now(), data };
+    return data;
+  },
+  async logout() { await Net.logout(); this.signedOut(); toastText(OT().loggedOut); },
+};
+// 이 기기에만 두는 것 (설정, 마지막 화면, 적용 중인 꾸미기, 온라인 정보)
+function localOnly(d) { const o = {}; ['settings', 'settingsVersion', 'last', 'equipped', 'cloud'].forEach(k => { if (d && k in d) o[k] = JSON.parse(JSON.stringify(d[k])); }); return o; }
+
+/* ---------- 그림: 프로필 그림 (가진 캡슐·판 테마 아이콘), 배지 ---------- */
+function avatarSvg(id, px = 36) {
+  const it = DECO.items.find(x => x.id === id) || DECO.items.find(x => x.id === 'cap_cyl');
+  if (it.kind === 'theme') {
+    const p = it.pal || {}, acc = p.gold || p.amber || p.brass || p.lamp || p.glassLt || p.stoneLt || p.mossLt || p.planetLt || p.steelHi || it.deco;
+    return `<svg class="av" width="${px}" height="${px}" viewBox="0 0 40 40" role="img" aria-label="${esc(decoName(it.id))}"><rect x="1" y="1" width="38" height="38" rx="9" fill="${it.bg}" stroke="${it.deco}" stroke-width="2"/>` +
+      `<path d="M8 14H32M8 22H32M8 30H32M14 8V34M26 8V34" stroke="${it.grid}" stroke-width="1.2"/><path d="M20 7c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="${COL.water}" fill-opacity=".9"/><circle cx="20" cy="31" r="3.2" fill="${acc}"/></svg>`;
+  }
+  const S = Art.capShape(it.id, { x: .18, y: .1, w: .64, h: 1.3, cx: .5 });
+  return `<svg class="av" width="${px}" height="${px}" viewBox="-.1 -.05 1.2 1.5" role="img" aria-label="${esc(decoName(it.id))}"><rect x="-.08" y="-.03" width="1.16" height="1.46" rx=".26" fill="#141c30" stroke="${COL.line || '#2A3550'}" stroke-width=".05"/>` +
+    `<path d="${S.d}" fill="${COL.water}" fill-opacity=".28" stroke="${COL.water}" stroke-width=".06" stroke-linejoin="round"/>${S.extra ? `<path d="${S.extra}" fill="none" stroke="${COL.water}" stroke-width=".03" stroke-opacity=".6"/>` : ''}</svg>`;
+}
+const decoName = id => (T().decoName || {})[id] || id;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MEDAL = ['#E3C26A', '#C9D1DA', '#C98A56'];
+function medalSvg(rank, px = 16) { if (!rank || rank > 3) return ''; return `<svg class="medal" width="${px}" height="${px}" viewBox="0 0 20 20" role="img" aria-label="${esc(OT().badge[rank - 1])}"><circle cx="10" cy="11" r="7.5" fill="${MEDAL[rank - 1]}" stroke="#0E1424" stroke-width="1.5"/><text x="10" y="14.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0E1424" font-family="system-ui,sans-serif">${rank}</text></svg>`; }
+const fullName = u => `${u.name}#${u.tag}`;
+// 사람 한 줄: 그림 · 닉네임#번호 · 배지 · 아래 작은 글씨 · 오른쪽 값. 닉네임 길게 누르기 = 신고·차단
+function personRow(u, sub, right, opts = {}) {
+  const row = hEl(opts.button ? 'button' : 'div', 'prow' + (u.me ? ' me' : '') + (opts.button ? ' act' : ''));
+  if (opts.rank != null) row.appendChild(hEl('span', 'prk', String(opts.rank)));
+  const av = hEl('span', 'pav'); av.innerHTML = avatarSvg(u.avatar, 36); row.appendChild(av);
+  const mid = hEl('span', 'pmid'), nm = hEl('span', 'pnm');
+  nm.appendChild(hEl('span', 'pn', u.name)); nm.appendChild(hEl('span', 'ptag', '#' + u.tag));
+  if (u.badge) nm.insertAdjacentHTML('beforeend', medalSvg(u.badge));
+  mid.appendChild(nm); if (sub) mid.appendChild(hEl('span', 'psub', sub)); row.appendChild(mid);
+  if (right != null) { const r = hEl('span', 'pval'); if (typeof right === 'string') r.textContent = right; else r.appendChild(right); row.appendChild(r); }
+  if (!u.me && Online.profile && u.id !== Online.profile.id) longPress(row, () => openPersonMenu(u));
+  return row;
+}
+function longPress(elm, cb) {
+  let t = 0, x = 0, y = 0, fired = false;
+  elm.addEventListener('pointerdown', e => { fired = false; x = e.clientX; y = e.clientY; clearTimeout(t); t = setTimeout(() => { fired = true; Haptics.place && Haptics.place(); cb(); }, 600); });
+  elm.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 10) clearTimeout(t); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => elm.addEventListener(ev, () => clearTimeout(t)));
+  elm.addEventListener('click', e => { if (fired) { e.stopPropagation(); e.preventDefault(); fired = false; } }, true);
+  elm.addEventListener('contextmenu', e => { e.preventDefault(); clearTimeout(t); cb(); });
+}
+const fmtTime = ms => { const s = Math.round(ms / 1000), m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${m}:${String(s % 60).padStart(2, '0')}`; };
+const daysSince = iso => { const a = Rules.kstDate(Date.parse(iso)), b = Rules.kstDate(Date.now()); return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); };
+const fmtDay = s => { const [, m, d] = s.split('-').map(Number); return curLang() === 'ko' ? `${m}월 ${d}일` : `${m}/${d}`; };
+async function onlineCall(p, okMsg) { // 버튼 공통: 실패하면 안내
+  try { const r = await p; if (r && r.ok === false) { const e = OT().errs[r.error] || OT().nickErr[r.error]; toastText(e || OT().netErr); Sound.play('deny'); return null; } if (okMsg) toastText(okMsg); return r || {}; }
+  catch (e) { toastText(OT().netErr); Sound.play('deny'); return null; }
+}
+
+/* ---------- 로그인 창 ---------- */
+function openLogin() {
+  const t = OT();
+  if (Net.sandboxed()) { dialog(t.loginTitle, p => p.appendChild(hEl('div', 'dtext', t.sandbox)), [{ label: T().close }]); return; }
+  let em, cd, err, step2, sendBtn, email = '';
+  const send = async () => {
+    email = em.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = t.badEmail; Sound.play('deny'); return; }
+    sendBtn.disabled = true; err.textContent = '';
+    let r = null; try { r = await Net.sendCode(email); } catch (e) { r = null; }
+    sendBtn.disabled = false;
+    if (!r) { err.textContent = t.netErr; return; }
+    if (r.status === 429) { err.textContent = t.tooMany; return; }
+    if (r.status >= 400) { err.textContent = (r.data && (r.data.msg || r.data.error_description)) || t.netErr; return; }
+    step2.style.display = ''; err.className = 'derr okmsg'; err.textContent = t.codeSent(email); cd.focus();
+  };
+  const verify = async () => {
+    const code = cd.value.replace(/\D/g, '');
+    if (code.length !== 6) { err.className = 'derr'; err.textContent = t.badCode; return; }
+    let ok = false; try { ok = await Net.verifyCode(email, code); } catch (e) { err.className = 'derr'; err.textContent = t.netErr; return; }
+    if (!ok) { err.className = 'derr'; err.textContent = t.badCode; Sound.play('deny'); return; }
+    closeOverlay('dlg'); Online.afterLogin();
+  };
+  dialog(t.loginTitle, p => {
+    p.appendChild(hEl('div', 'dtext', t.loginText));
+    if (CONFIG.ONLINE.GOOGLE) { const g = hEl('button', 'gbtn', t.google); g.id = 'googleBtn'; g.onclick = () => { Sound.play('ui'); Net.google(); }; p.appendChild(g); }
+    em = hEl('input'); em.type = 'email'; em.id = 'loginEmail'; em.placeholder = t.email; em.autocomplete = 'email'; em.setAttribute('inputmode', 'email'); p.appendChild(em);
+    sendBtn = hEl('button', 'primary', t.sendCode); sendBtn.id = 'sendCodeBtn'; sendBtn.onclick = () => { Sound.play('ui'); send(); }; p.appendChild(sendBtn);
+    step2 = hEl('div', 'step2'); step2.style.display = 'none';
+    cd = hEl('input'); cd.type = 'text'; cd.id = 'loginCode'; cd.placeholder = t.code; cd.setAttribute('inputmode', 'numeric'); cd.autocomplete = 'one-time-code'; cd.maxLength = 6; step2.appendChild(cd);
+    const vb = hEl('button', 'primary', t.verify); vb.id = 'verifyBtn'; vb.onclick = () => { Sound.play('ui'); verify(); }; step2.appendChild(vb);
+    p.appendChild(step2);
+    err = hEl('div', 'derr'); p.appendChild(err);
+    em.onkeydown = e => { if (e.key === 'Enter') send(); }; cd.onkeydown = e => { if (e.key === 'Enter') verify(); };
+  }, [{ label: T().cancel }]);
+}
+
+/* ---------- 프로필 그림 고르기: 가진 캡슐·판 테마 ---------- */
+function avatarPicker(cur, onPick) {
+  const box = hEl('div', 'avpick'); box.setAttribute('role', 'radiogroup');
+  DECO.items.filter(it => (it.kind === 'cap' || it.kind === 'theme') && Deco.owned(it.id)).forEach(it => {
+    const b = hEl('button', 'avb'); b.innerHTML = avatarSvg(it.id, 40); b.dataset.id = it.id; b.setAttribute('role', 'radio'); b.title = decoName(it.id);
+    const sync = () => [...box.children].forEach(x => x.setAttribute('aria-checked', String(x.dataset.id === cur)));
+    b.onclick = () => { cur = it.id; sync(); onPick(it.id); Sound.play('ui'); };
+    box.appendChild(b); sync();
+  });
+  return box;
+}
+function nickInput(val) {
+  const C = CONFIG.ONLINE, inp = hEl('input'); inp.type = 'text'; inp.id = 'nickInput'; inp.maxLength = C.NICK_MAX; inp.value = val || ''; inp.autocomplete = 'off'; inp.spellcheck = false;
+  return inp;
+}
+function nickLocalProblem(n) { const C = CONFIG.ONLINE; if ([...n].length < C.NICK_MIN || [...n].length > C.NICK_MAX) return 'length'; if (!/^[가-힣A-Za-z0-9]+$/.test(n)) return 'chars'; return null; }
+
+// 첫 로그인: 만 14세 확인, 개인정보 처리방침 링크, 닉네임, 프로필 그림
+function openFirstLogin() {
+  const t = OT(); let inp, err, age, av = Deco.eq('cap').id, go;
+  dialog(t.firstTitle, p => {
+    const lab = hEl('label', 'chk'); age = hEl('input'); age.type = 'checkbox'; age.id = 'ageOk'; lab.appendChild(age); lab.appendChild(hEl('span', null, t.age)); p.appendChild(lab);
+    if (APP_INFO.PRIVACY_URL) { const a = hEl('button', 'linkbtn', t.privacy + ' ↗'); a.onclick = () => openLink(APP_INFO.PRIVACY_URL); p.appendChild(a); }
+    p.appendChild(hEl('div', 'flabel', t.nick)); inp = nickInput(''); p.appendChild(inp);
+    p.appendChild(hEl('div', 'fhint', t.nickHint()));
+    p.appendChild(hEl('div', 'flabel', t.avatar)); p.appendChild(avatarPicker(av, id => av = id));
+    err = hEl('div', 'derr'); p.appendChild(err);
+    const upd = () => { go.disabled = !age.checked || !inp.value.trim(); };
+    age.onchange = upd; inp.oninput = () => { err.textContent = ''; upd(); };
+  }, [
+    { label: T().cancel, fn: async () => { closeOverlay('dlg'); await Net.logout(); Online.signedOut(); } },
+    { label: t.startOnline, cls: 'primary', ref: e => { go = e; e.disabled = true; e.id = 'createProfile'; }, fn: async () => {
+      if (!age.checked) { err.textContent = t.needAge; return; }
+      const n = inp.value.trim(), lp = nickLocalProblem(n); if (lp) { err.textContent = t.nickErr[lp]; Sound.play('deny'); return; }
+      go.disabled = true;
+      let r = null; try { r = await Net.rpc('create_profile', { p_nickname: n, p_avatar: av, p_age_ok: true }); } catch (e) { r = null; }
+      go.disabled = false;
+      if (!r) { err.textContent = t.netErr; return; }
+      if (!r.ok) { err.textContent = t.nickErr[r.error] || r.error; Sound.play('deny'); return; }
+      closeOverlay('dlg'); Online.profile = r.profile; toastText(t.welcome(fullName(r.profile))); Online.afterProfile();
+    } },
+  ]);
+}
+// 닉네임 바꾸기 (forced = 신고로 숨겨져서 새로 정해야 함)
+function openNickname(forced) {
+  const t = OT(), P = Online.profile; let inp, err;
+  dialog(forced ? t.hiddenTitle : t.changeNick, p => {
+    if (forced) p.appendChild(hEl('div', 'dtext', t.hiddenText));
+    inp = nickInput(forced ? '' : P.name); p.appendChild(inp); p.appendChild(hEl('div', 'fhint', t.nickHint()));
+    if (!forced && P.can_rename_at && Date.parse(P.can_rename_at) > Date.now()) p.appendChild(hEl('div', 'fhint', t.nextRename(fmtDay(Rules.kstDate(Date.parse(P.can_rename_at))))));
+    err = hEl('div', 'derr'); p.appendChild(err); inp.oninput = () => err.textContent = '';
+  }, [
+    { label: forced ? t.logout : T().cancel, fn: async () => { closeOverlay('dlg'); if (forced) await Online.logout(); } },
+    { label: t.save, cls: 'primary', fn: async () => {
+      const n = inp.value.trim(), lp = nickLocalProblem(n); if (lp) { err.textContent = t.nickErr[lp]; Sound.play('deny'); return; }
+      let r = null; try { r = await Net.rpc('update_profile', { p_nickname: n, p_avatar: null }); } catch (e) { r = null; }
+      if (!r) { err.textContent = t.netErr; return; }
+      if (!r.ok) { err.textContent = r.error === 'too_soon' ? t.nextRename(fmtDay(Rules.kstDate(Date.parse(r.can_rename_at)))) : (t.nickErr[r.error] || r.error); Sound.play('deny'); return; }
+      closeOverlay('dlg'); Online.profile = r.profile; toastText(t.saved); if (forced) Online.afterProfile(); else Online.refreshUi();
+    } },
+  ]);
+}
+function openAvatar() {
+  const t = OT(); let av = Online.profile.avatar;
+  dialog(t.changeAvatar, p => p.appendChild(avatarPicker(av, id => av = id)), [
+    { label: T().cancel },
+    { label: t.save, cls: 'primary', fn: async () => { const r = await onlineCall(Net.rpc('update_profile', { p_nickname: null, p_avatar: av }), t.saved); if (r) { Online.profile = r.profile; closeOverlay('dlg'); Online.refreshUi(); } } },
+  ]);
+}
+// 2단계: 기록 연결 고르기 (요약 나란히)
+function openLinkChoice(local, acc, cb) {
+  const t = OT();
+  dialog(t.linkTitle, p => {
+    p.appendChild(hEl('div', 'dtext', t.linkText));
+    const g = hEl('div', 'sum3');
+    ['', t.thisDevice, t.accountRec].forEach(h => g.appendChild(hEl('b', 'sh', h)));
+    [[t.sumCleared, 'cleared'], [t.sumStars, 'stars'], [t.sumCoins, 'coins'], [t.sumDeco, 'deco']].forEach(([n, k]) => { g.appendChild(hEl('span', null, n)); g.appendChild(hEl('b', null, String(local[k]))); g.appendChild(hEl('b', null, String(acc[k]))); });
+    p.appendChild(g);
+    p.appendChild(hEl('div', 'fhint', t.mergeDesc));
+    const col = hEl('div', 'col');
+    [['merge', t.merge, 'primary'], ['account', t.useAccount, ''], ['device', t.useDevice, '']].forEach(([k, lab, cls]) => {
+      const b = hEl('button', cls || null, lab); b.id = 'link-' + k;
+      b.onclick = () => { Sound.play('ui'); if (k === 'merge') { closeOverlay('dlg'); cb(k); } else askConfirm(k === 'account' ? t.useAccountAsk : t.useDeviceAsk, () => { closeOverlay('dlg'); cb(k); }, lab); };
+      col.appendChild(b);
+    });
+    p.appendChild(col);
+  }, []);
+}
+// 6단계: 계정 삭제 ("삭제" 직접 입력)
+function openDeleteAccount() {
+  const t = OT(), word = t.deleteWord; let inp, yes, err;
+  dialog(t.deleteTitle, p => {
+    p.appendChild(hEl('div', 'dtext', t.deleteText + '\n\n' + t.deleteType(word)));
+    inp = hEl('input'); inp.type = 'text'; inp.id = 'deleteInput'; inp.autocomplete = 'off'; inp.placeholder = word; inp.oninput = () => { yes.disabled = inp.value.trim().toLowerCase() !== word; }; p.appendChild(inp);
+    err = hEl('div', 'derr'); p.appendChild(err);
+  }, [
+    { label: T().cancel },
+    { label: t.deleteBtn, cls: 'danger', ref: e => { yes = e; e.disabled = true; e.id = 'deleteYes'; }, fn: async () => {
+      yes.disabled = true;
+      let r = null; try { r = await Net.fn('delete-account', { confirm: inp.value.trim() }); } catch (e) { r = null; }
+      if (!r || !r.data || !r.data.ok) { yes.disabled = false; err.textContent = t.netErr; return; }
+      const c = Online.cloud(); c.uid = null; c.rev = 0; c.dirty = false; c.outbox = []; Save.write();
+      Net.clear(); Online.signedOut(); closeOverlay('dlg'); toastText(t.deleted);
+    } },
+  ]);
+}
+// 닉네임 길게 누르기: 신고 / 차단
+function openPersonMenu(u) {
+  const t = OT(), n = fullName(u);
+  dialog(n, p => { const av = hEl('div', 'bigav'); av.innerHTML = avatarSvg(u.avatar, 64); p.appendChild(av); }, [
+    { label: t.report, fn: () => askConfirm(t.reportAsk(n), async () => { await onlineCall(Net.rpc('report_user', { p_target: u.id }), t.reported); closeOverlay('dlg'); }, t.report) },
+    { label: t.block, cls: 'danger', fn: () => askConfirm(t.blockAsk(n), async () => { if (await onlineCall(Net.rpc('block_user', { p_other: u.id }), t.blockedMsg)) { Online.lb = {}; closeOverlay('dlg'); Online.refreshUi(); } }, t.block) },
+    { label: T().close },
+  ]);
+}
+// 7단계: 지난주 리그 결과 창
+function openWeekResult(r) {
+  const t = OT(), R = r.result, wk = R.week;
+  dialog(t.weekTitle, p => {
+    p.appendChild(hEl('div', 'wkdate', `${fmtDay(wk)} ~ ${fmtDay(Rules.addDays(wk, 6))}`));
+    const big = hEl('div', 'wkbig'); big.innerHTML = (R.badge ? medalSvg(R.badge, 56) : '') + `<b>${esc(t.weekRank(R.rank, R.participants))}</b><span>${esc(t.starsN(R.stars))}</span>`; p.appendChild(big);
+    if (R.coins) p.appendChild(hEl('div', 'wkcoins', t.weekCoins(R.coins)));
+    if (R.participants < CONFIG.ONLINE.LEAGUE_MIN_PLAYERS) p.appendChild(hEl('div', 'fhint', t.weekNoBadge(CONFIG.ONLINE.LEAGUE_MIN_PLAYERS)));
+    const box = hEl('div', 'plist'); (r.top || []).forEach(u => box.appendChild(personRow(u, null, t.starsN(u.stars), { rank: u.rank }))); p.appendChild(box);
+  }, [{ label: t.ok, cls: 'primary', fn: () => { closeOverlay('dlg'); Net.rpc('week_result_seen', { p_week: wk }).catch(() => {}); if (R.coins) Online.syncSoon(200); } }]);
+}
+
+/* ---------- 순위 화면 (탭 3개: 오늘 / 이번 주 친구 / 전체) ---------- */
+let rankTab = 0;
+async function renderRank(force) {
+  const t = OT(), box = $('rankList'), tabs = $('rankTabs');
+  tabs.innerHTML = '';
+  t.tabs.forEach((lab, i) => { const b = hEl('button', i === rankTab ? 'sel' : null, lab); b.setAttribute('aria-pressed', String(i === rankTab)); b.onclick = () => { Sound.play('ui'); rankTab = i; renderRank(); }; tabs.appendChild(b); });
+  $('rankTitle').textContent = t.rank;
+  $('rankFriendsBtn').style.display = Online.ready() ? '' : 'none';
+  box.innerHTML = '';
+  if (!Online.ready()) {
+    const w = hEl('div', 'empty'); w.appendChild(hEl('div', 'dtext', Net.sandboxed() ? t.sandbox : t.rankLoginText));
+    if (!Net.sandboxed()) { const b = hEl('button', 'primary', t.login); b.onclick = () => { Sound.play('ui'); openLogin(); }; w.appendChild(b); }
+    box.appendChild(w); return;
+  }
+  const head = hEl('div', 'rhead'); box.appendChild(head);
+  const list = hEl('div', 'plist'); box.appendChild(list);
+  const tab = rankTab;
+  try {
+    if (tab === 0) {
+      const d = await Online.cached('d', 'lb_daily', {}, force); if (tab !== rankTab || current !== 'rank') return;
+      head.textContent = t.todayHead(fmtDay(d.date));
+      d.rows.forEach(u => list.appendChild(personRow(u, t.flowsTime(u.flows, fmtTime(u.time_ms)) + (u.hint ? ' · ' + t.hintMark : ''), `${t.solved(u.solved)} · ★${u.stars}`, { rank: u.rank })));
+      if (!d.rows.length) list.appendChild(hEl('div', 'empty', t.noRows));
+    } else if (tab === 1) {
+      const d = await Online.cached('w', 'lb_week_friends', {}, force); if (tab !== rankTab || current !== 'rank') return;
+      const C = CONFIG.ONLINE, left = Date.parse(d.ends + 'T00:00:00+09:00') - Date.now(), h = Math.max(0, Math.floor(left / 36e5));
+      head.textContent = t.weekHead(fmtDay(d.week), fmtDay(Rules.addDays(d.week, 6))) + ' · ' + t.weekLeft(h >= 24 ? (curLang() === 'ko' ? `${Math.floor(h / 24)}일 ${h % 24}시간` : `${Math.floor(h / 24)}d ${h % 24}h`) : (curLang() === 'ko' ? `${h}시간` : `${h}h`));
+      list.appendChild(hEl('div', 'fhint', t.leagueRule(C.LEAGUE_COINS[0], C.LEAGUE_COINS[1], C.LEAGUE_COINS[2], C.LEAGUE_MIN_PLAYERS)));
+      d.rows.forEach(u => list.appendChild(personRow(u, null, '★' + u.stars, { rank: u.rank })));
+      if (!d.rows.length) list.appendChild(hEl('div', 'empty', t.noRows));
+    } else {
+      const d = await Online.cached('g', 'lb_global', {}, force); if (tab !== rankTab || current !== 'rank') return;
+      head.textContent = t.globalHead(d.total);
+      const mine = hEl('div', 'rmine', d.my_rank ? t.myRank(d.my_rank, d.my_stars) : t.myRankNone); box.insertBefore(mine, list);
+      d.rows.forEach(u => list.appendChild(personRow(u, u.friend ? t.friendMark : null, '★' + u.stars, { rank: u.rank })));
+      if (!d.rows.length) list.appendChild(hEl('div', 'empty', t.noRows));
+    }
+    box.appendChild(hEl('div', 'fhint center', t.longPress));
+  } catch (e) { head.textContent = t.netErr; }
+}
+
+/* ---------- 친구 화면 ---------- */
+async function renderFriends(force) {
+  const t = OT(), box = $('friendsList');
+  $('friendsTitle').textContent = t.friends;
+  box.innerHTML = '';
+  if (!Online.ready()) {
+    const w = hEl('div', 'empty'); w.appendChild(hEl('div', 'dtext', Net.sandboxed() ? t.sandbox : t.rankLoginText));
+    if (!Net.sandboxed()) { const b = hEl('button', 'primary', t.login); b.onclick = () => { Sound.play('ui'); openLogin(); }; w.appendChild(b); }
+    box.appendChild(w); return;
+  }
+  const P = Online.profile;
+  // 내 친구 코드
+  const me = hEl('div', 'codebox');
+  me.appendChild(hEl('span', 'cl', t.myCode)); const code = hEl('b', 'code', P.friend_code); code.id = 'myFriendCode'; me.appendChild(code);
+  const r1 = hEl('div', 'row');
+  const cp = hEl('button', null, t.copyCode); cp.onclick = () => { Sound.play('ui'); copyText(P.friend_code, null).then(ok => toastText(ok ? t.copied : P.friend_code)); };
+  const sh = hEl('button', null, t.share); sh.onclick = () => { Sound.play('ui'); shareCode(P.friend_code); };
+  r1.appendChild(cp); r1.appendChild(sh); me.appendChild(r1); box.appendChild(me);
+  // 코드로 친구 추가
+  box.appendChild(hEl('div', 'sgroup', t.addFriend));
+  const add = hEl('div', 'addrow'), inp = hEl('input'); inp.type = 'text'; inp.id = 'friendCodeInput'; inp.placeholder = t.codePh; inp.maxLength = 6; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'characters');
+  const fb = hEl('button', 'primary', t.find); fb.id = 'findBtn'; add.appendChild(inp); add.appendChild(fb); box.appendChild(add);
+  const found = hEl('div', 'found'); found.id = 'foundBox'; box.appendChild(found);
+  const find = async () => {
+    const c = inp.value.trim().toUpperCase(); found.innerHTML = '';
+    if (!/^[2-9A-HJKMNP-Z]{6}$/.test(c)) { found.appendChild(hEl('div', 'fhint', t.notFound)); return; }
+    const r = await onlineCall(Net.rpc('friend_find', { p_code: c })); if (!r) return;
+    if (!r.found) { found.appendChild(hEl('div', 'fhint', t.notFound)); return; }
+    let right = null;
+    if (r.status === 'none' || r.status === 'received') { right = hEl('button', 'primary', r.status === 'received' ? t.accept : t.sendReq); right.id = 'sendReqBtn'; right.onclick = async () => { Sound.play('ui'); const x = await onlineCall(Net.rpc('friend_request', { p_to: r.user.id })); if (x) { toastText(x.friends ? t.becameFriends : t.reqSent); Online.lb = {}; renderFriends(true); } }; }
+    const sub = r.status === 'friend' ? t.alreadyFriend : r.status === 'self' ? t.itsYou : t.st[r.status] || null;
+    found.appendChild(personRow(r.user, sub, right));
+  };
+  fb.onclick = () => { Sound.play('ui'); find(); }; inp.onkeydown = e => { if (e.key === 'Enter') find(); };
+  if (Online.pendingFriend) { inp.value = Online.pendingFriend; Online.pendingFriend = null; find(); }
+  const lists = hEl('div'); box.appendChild(lists);
+  let d; try { d = await Online.cached('f', 'friend_lists', {}, force); } catch (e) { lists.appendChild(hEl('div', 'fhint', t.netErr)); return; }
+  if (current !== 'friends') return;
+  const sec = (title, rows) => { if (!rows.length) return; lists.appendChild(hEl('div', 'sgroup', title)); const b = hEl('div', 'plist'); rows.forEach(r => b.appendChild(r)); lists.appendChild(b); };
+  const btn = (lab, cls, fn) => { const b = hEl('button', cls || 'small', lab); b.onclick = e => { e.stopPropagation(); Sound.play('ui'); fn(); }; return b; };
+  const pair = (...bs) => { const s = hEl('span', 'btns'); bs.forEach(b => s.appendChild(b)); return s; };
+  const reload = () => { Online.lb = {}; renderFriends(true); };
+  sec(t.received, d.received.map(u => personRow(u, null, pair(
+    btn(t.accept, 'small primary', async () => { if (await onlineCall(Net.rpc('friend_respond', { p_from: u.id, p_accept: true }), t.becameFriends)) reload(); }),
+    btn(t.decline, 'small', async () => { if (await onlineCall(Net.rpc('friend_respond', { p_from: u.id, p_accept: false }))) reload(); })))));
+  lists.appendChild(hEl('div', 'sgroup', t.friendList(d.friends.length, d.max)));
+  const fl = hEl('div', 'plist');
+  d.friends.forEach(u => { const row = personRow(u, t.seen(daysSince(u.last_seen)), t.weekStars(u.week_stars), { button: true }); row.onclick = () => { Sound.play('ui'); openCompare(u); }; fl.appendChild(row); });
+  if (!d.friends.length) fl.appendChild(hEl('div', 'empty', t.noFriends));
+  lists.appendChild(fl);
+  sec(t.sent, d.sent.map(u => personRow(u, t.expires(Math.max(1, Math.ceil((Date.parse(u.expires) - Date.now()) / 864e5))), btn(t.cancelReq, 'small', async () => { if (await onlineCall(Net.rpc('friend_cancel', { p_to: u.id }))) reload(); }))));
+  sec(t.blockedList, d.blocked.map(u => personRow(u, null, btn(t.unblock, 'small', async () => { if (await onlineCall(Net.rpc('unblock_user', { p_other: u.id }))) reload(); }))));
+  lists.appendChild(hEl('div', 'fhint center', t.longPress));
+}
+async function shareCode(code) {
+  const t = OT(), url = (CONFIG.ONLINE.SHARE_URL || Net.redirectUrl()) + '?friend=' + code, text = t.shareText(code);
+  try { if (navigator.share) { await navigator.share({ title: 'Flowcraft', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const ok = await copyText(text + '\n' + url, null); toastText(ok ? t.copied : url);
+}
+// 본편 비교: 총 별, 깬 구역, 업적 + 친구 삭제·차단
+async function openCompare(u) {
+  const t = OT(), n = fullName(u);
+  const r = await onlineCall(Net.rpc('friend_compare', { p_other: u.id })); if (!r) return;
+  const mine = Merge.summary(Save.data, PER_CH, CH_COUNT), fr = r.friend || {};
+  dialog(t.compareTitle(n), p => {
+    const g = hEl('div', 'sum3');
+    ['', t.me, u.name].forEach(h => g.appendChild(hEl('b', 'sh', h)));
+    [[t.cmp[0], 'stars'], [t.cmp[1], 'zones'], [t.cmp[2], 'ach']].forEach(([lab, k]) => { g.appendChild(hEl('span', null, lab)); g.appendChild(hEl('b', null, String(mine[k] || 0))); g.appendChild(hEl('b', null, String(fr[k] || 0))); });
+    p.appendChild(g);
+  }, [
+    { label: t.remove, fn: () => askConfirm(t.removeAsk(n), async () => { if (await onlineCall(Net.rpc('friend_remove', { p_other: u.id }), t.removedMsg)) { closeOverlay('dlg'); Online.lb = {}; renderFriends(true); } }, t.remove) },
+    { label: t.block, cls: 'danger', fn: () => askConfirm(t.blockAsk(n), async () => { if (await onlineCall(Net.rpc('block_user', { p_other: u.id }), t.blockedMsg)) { closeOverlay('dlg'); Online.lb = {}; renderFriends(true); } }, t.block) },
+    { label: T().close },
+  ]);
+}
+// 결과 창(오늘의 퍼즐 성공)의 "친구 중 2위" 한 줄
+function showDailyRank(p) {
+  const e = $('resultRank'); if (!e) return;
+  e.textContent = '';
+  if (!p) return;
+  const t = OT();
+  if (!Online.usable()) return;
+  if (!Online.ready()) { e.textContent = t.rankLogin; return; }
+  e.textContent = '…';
+  p.then(r => {
+    if (!r) { e.textContent = ''; return; }
+    if (r.state === 'ok') e.textContent = t.friendRank(r.rank, r.total);
+    else if (r.state === 'later') e.textContent = t.rankLater;
+    else e.textContent = (t.rankRejected[r.error] || '');
+  }).catch(() => { e.textContent = t.rankLater; });
+}
+// 설정 > 계정 묶음: 로그인/로그아웃, 프로필, 닉네임(30일에 한 번), 프로필 그림, 친구 코드, 친구, 계정 삭제
+function accountSection(box) {
+  const t = OT(), P = Online.profile;
+  box.appendChild(hEl('div', 'sgroup', t.account));
+  const sb = hEl('div', 'sbox'); sb.dataset.group = 'account';
+  const act = (key, name, desc, fn, danger) => {
+    const row = hEl('button', 'srow act' + (danger ? ' danger' : '')); row.dataset.key = key;
+    const lab = hEl('span', 'sl'); lab.appendChild(hEl('span', 'sn', name)); if (desc) lab.appendChild(hEl('span', 'sd', desc)); row.appendChild(lab);
+    row.insertAdjacentHTML('beforeend', CHEV); row.onclick = () => { Sound.play('ui'); fn(); }; sb.appendChild(row); return row;
+  };
+  if (!Online.loggedIn()) act('login', t.login, t.loginText, openLogin);
+  else if (!P) act('login', t.login, Net.session().email || '', () => Online.afterLogin());
+  else {
+    const row = hEl('div', 'srow'); row.dataset.key = 'profile';
+    const av = hEl('span', 'pav'); av.innerHTML = avatarSvg(P.avatar, 40); row.appendChild(av);
+    const lab = hEl('span', 'sl'), nm = hEl('span', 'sn'); nm.appendChild(hEl('span', null, P.name)); nm.appendChild(hEl('span', 'ptag', '#' + P.tag)); if (P.badge) nm.insertAdjacentHTML('beforeend', medalSvg(P.badge));
+    lab.appendChild(nm); lab.appendChild(hEl('span', 'sd', (Net.session().email || '') + ' · ' + (Online.status === 'fail' ? t.syncFail : t.synced))); row.appendChild(lab); sb.appendChild(row);
+    const can = P.can_rename_at && Date.parse(P.can_rename_at) > Date.now() ? t.nextRename(fmtDay(Rules.kstDate(Date.parse(P.can_rename_at)))) : null;
+    act('nickname', t.changeNick, can, () => openNickname(false));
+    act('avatar', t.changeAvatar, null, openAvatar);
+    act('friends', t.friends, t.friendCode + ' ' + P.friend_code, () => { friendsFrom = 'settings'; show('friends'); });
+    act('logout', t.logout, null, () => askConfirm(t.loggedOut.split('.')[0] + '?', () => Online.logout(), t.logout));
+    act('deleteAccount', t.deleteAccount, null, openDeleteAccount, true);
+  }
+  box.appendChild(sb);
+}
+// ==ONLINE END==
+
 /* =====================================================================
    저장 (localStorage)
    ===================================================================== */
@@ -1867,7 +2698,7 @@ const Save = {
   fresh() {
     return { tutorialDone: false, coins: 0, stageCoins: {}, coinsVersion: 3, stages: {}, runs: {}, ach: {}, counters: { oneShot: 0 }, settings: Settings.defaults(), settingsVersion: SETTINGS_VERSION, last: { chapter: 0, stage: null },
       daily: {}, dailyCoins: {}, dailyDays: {}, bestStreak: 0,
-      ownedItems: [], equipped: { water: 'fx_glow', win: 'win_glow', theme: 'th_lab', cap: 'cap_cyl' } }; // 꾸미기: 산 것(무료는 기본으로 가짐), 종류별 적용 중인 것 // 오늘의 퍼즐: 날짜별 [문제1~3 {stars}], 문제별 받은 코인, 그날 푼 날짜, 최고 연속 일수
+      ownedItems: [], ledger: {}, equipped: { water: 'fx_glow', win: 'win_glow', theme: 'th_lab', cap: 'cap_cyl' } }; // 꾸미기: 산 것(무료는 기본으로 가짐), 종류별 적용 중인 것 // 오늘의 퍼즐: 날짜별 [문제1~3 {stars}], 문제별 받은 코인, 그날 푼 날짜, 최고 연속 일수
   },
   load() {
     let old = null;
@@ -1897,6 +2728,8 @@ const Save = {
     this.data.ownedItems = Array.isArray(this.data.ownedItems) ? this.data.ownedItems : [];
     this.data.equipped = Object.assign(this.fresh().equipped, this.data.equipped);
     for (const k in this.data.equipped) { const it = DECO.items.find(x => x.id === this.data.equipped[k]); if (!it || it.kind !== k || !(it.price === 0 || this.data.ownedItems.includes(it.id))) this.data.equipped[k] = this.fresh().equipped[k]; }
+    // 코인 거래 기록이 없는 예전 기록이면 지금까지의 기록으로 만듦 (잔액은 그대로). 잔액 = 거래 합계
+    if (Ledger.ensure(this.data, deviceId(), decoPrices()) && old) this.write();
   },
   write() { try { localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify(this.data)); } catch (e) {} },
   stage(id) { return this.data.stages[id] || null; },
@@ -3178,7 +4011,7 @@ const tipText = L => L && L.tip ? (L.tip[curLang()] || L.tip.ko || '') : '';
 
 /* ---------- 화면 이동 ---------- */
 let current = 'title';
-const SCREENS = ['title', 'chapters', 'stages', 'play', 'achievements', 'settings', 'editor', 'daily', 'shop', 'devHeads'];
+const SCREENS = ['title', 'chapters', 'stages', 'play', 'achievements', 'settings', 'editor', 'daily', 'shop', 'devHeads', 'rank', 'friends'];
 function show(name) {
   closeOverlays();
   const keepPlay = current === 'play' && name === 'settings' && G.fromPlay; // 일시정지 → 설정 전체 보기: 판 상태 그대로
@@ -3188,7 +4021,7 @@ function show(name) {
   if (current === 'shop' && name !== 'shop') stopShop();
   current = name;
   SCREENS.forEach(s => $(s).classList.toggle('on', s === name));
-  const R = { title: renderTitle, chapters: renderChapters, stages: renderStages, achievements: renderAch, settings: renderSettings, editor: renderEditor, daily: renderDaily, shop: renderShop, devHeads: renderDevHeads }[name];
+  const R = { title: renderTitle, chapters: renderChapters, stages: renderStages, achievements: renderAch, settings: renderSettings, editor: renderEditor, daily: renderDaily, shop: renderShop, devHeads: renderDevHeads, rank: () => renderRank(), friends: () => renderFriends() }[name];
   if (R) R();
   WakeLock.update();
 }
@@ -3220,6 +4053,8 @@ function handleBack() {
   }
   if (current === 'stages') return show('chapters');
   if (current === 'devHeads') return show('editor');
+  if (current === 'friends') return show(friendsFrom === 'rank' ? 'rank' : friendsFrom === 'settings' ? 'settings' : 'title');
+  if (current === 'rank') return show('title');
   if (current === 'chapters' || current === 'achievements' || current === 'settings' || current === 'editor' || current === 'daily' || current === 'shop') return show('title');
 }
 window.MulgilBack = handleBack; // 나중에 Capacitor 의 App.addListener('backButton', ...) 에서 부르면 됨
@@ -3241,8 +4076,10 @@ function applyText() {
 
 /* ---------- 타이틀, 구역, 스테이지 ---------- */
 let logoTaps = 0, logoTimer = null;
+let friendsFrom = 'title';
 function renderTitle() {
   $('title').querySelector('.ver').textContent = 'v' + CONFIG.VERSION;
+  const rb = $('rankBtn'); rb.style.display = Online.usable() ? '' : 'none'; rb.textContent = OT().rank;
   const t = T(), b = $('dailyBtn'), open = Daily.unlocked();
   b.classList.toggle('locked', !open);
   b.innerHTML = (open ? Art.drop(COL.water, 16) + ' ' : '') + t.daily + (open ? '' : `<span class="lk">${t.dailyLock(CONFIG.DAILY_UNLOCK_ZONE)}</span>`);
@@ -3295,6 +4132,8 @@ function startStage(level, custom = false, daily = null) {
   // 별 편법 막기: 이 판을 깰 때까지는 나갔다 들어오거나 '다시'를 눌러도 물 흘리기 횟수와 힌트 사용이 이어진다
   const run = runRecord(level);
   if (run) { G.flows = run.flows || 0; G.hintUsed = !!run.hint; }
+  // 풀이 시간 (오늘의 퍼즐 순위): 판에 들어온 순간부터. 앱이 백그라운드에 있는 동안은 빼고, 나갔다 오면 이어서 셈
+  G.t0 = performance.now(); G.hidMs = 0; G.hidAt = document.hidden ? G.t0 : null; G.baseMs = run ? (run.ms || 0) : 0;
   stopAnim(); Sound.flowStop();
   if (!custom && !daily && !isTut(level)) { Save.data.last = { chapter: chapterOf(level.id), stage: level.id }; Save.write(); }
   if (current !== 'play') show('play'); else closeOverlays();
@@ -3312,22 +4151,24 @@ function startStage(level, custom = false, daily = null) {
   if (types.length === 1) G.sel = types[0]; // 조각이 한 종류뿐이면 미리 골라 둠
   renderPieces(); renderInv(); applyText();
 }
-function leavePlay() { stopAnim(); Sound.flowStop(); WaterFX.drop(G.fx); G.fx = null; Scene.stop(); }
+function leavePlay() { if (G.level && G.daily && G.phase === 'edit' && G.flows > 0) saveRun(); stopAnim(); Sound.flowStop(); WaterFX.drop(G.fx); G.fx = null; Scene.stop(); }
 /* ---------- 코인 ---------- */
-function addCoins(n) { if (n <= 0) return 0; Save.data.coins += n; Save.write(); updateCoins(); return n; }
+// (코인은 earn / spend 로만 바뀜: 온라인 구역의 거래 기록 참고)
 function updateCoins() { document.querySelectorAll('.coins .num').forEach(e => e.textContent = Save.data.coins); if (G.level && current === 'play') updateHintBtn(); }
 // 본편 판을 깼을 때: 이번 별에 맞는 코인 - 이 판에서 이미 받은 코인 (차액만)
 function stageReward(id, stars) {
-  const want = CONFIG.STAR_COINS[stars] || 0, had = Save.data.stageCoins[id] || 0;
-  if (want <= had) return 0;
-  Save.data.stageCoins[id] = want;
-  return addCoins(want - had);
+  const SC = CONFIG.STAR_COINS, want = SC[stars] || 0, had = Save.data.stageCoins[id] || 0;
+  if (want > had) Save.data.stageCoins[id] = want;
+  let got = 0; // 별 단계마다 거래 하나 (st:판:단계). 이미 받은 단계는 다시 안 줌
+  for (let k = 1; k <= stars && k < SC.length; k++) got += earn(`st:${id}:${k}`, SC[k] - SC[k - 1]);
+  return got;
 }
 // 진행 중인 도전 기록 (본편 판만). 성공하면 지워져 다음 도전은 새로 센다
 function runRecord(level) { if (!level || G.custom || isTut(level)) return null; return Save.data.runs[level.id] || null; }
+function runMs() { const now = performance.now(); return (G.baseMs || 0) + Math.max(0, now - (G.t0 || now) - (G.hidMs || 0) - (G.hidAt ? now - G.hidAt : 0)); }
 function saveRun() {
   if (G.custom || isTut(G.level)) return;
-  Save.data.runs[G.level.id] = { flows: G.flows, hint: G.hintUsed }; Save.write();
+  Save.data.runs[G.level.id] = { flows: G.flows, hint: G.hintUsed, ms: Math.round(runMs()) }; Save.write();
 }
 function updateStageLabel() {
   const L = G.level, t = T();
@@ -3525,7 +4366,7 @@ function doHint() {
   if (Save.data.coins < price) { setTip(t.needCoins(price - Save.data.coins), true, false, CONFIG.NEED_COINS_SEC * 1000); Sound.play('deny'); return; }
   askConfirm(t.buyHint(price), () => {
     if (Save.data.coins < price || hintsLeft() <= 0) return;
-    Save.data.coins -= price; Save.write(); updateCoins();
+    spend('hint:' + Ledger.rid(), price); // 힌트는 살 때마다 새 거래
     giveHint();
   }, t.buy);
 }
@@ -3567,7 +4408,7 @@ function startFlow(confirmed) {
     if (left > 0) { askConfirm(T().flowConfirm(left), () => startFlow(true), T().flowYes); return; }
   }
   closeOverlays(); clearMarks();
-  G.flows++; G.phase = 'flow'; saveRun(); updateStageLabel();
+  G.flows++; G.phase = 'flow'; G.flowMs = runMs(); saveRun(); updateStageLabel();
   updateFinger();
   const r = Engine.simulate(G.level, G.placed);
   G.result = r;
@@ -3655,11 +4496,14 @@ function onSuccess(r) {
   Win.play(G.B, Deco.eq('win').id);
   const tut = isTut(G.level);
   const stars = Rules.stars(G.flows, G.hintUsed); // 별 계산은 Rules (서버와 같은 코드)
-  let newBest = false, chapterJustDone = -1, tutJustDone = false, gained = 0;
+  let newBest = false, chapterJustDone = -1, tutJustDone = false, gained = 0, rankP = null;
   if (tut) {
-    if (G.level.id === TUTORIALS[TUTORIALS.length - 1].id && !Save.data.tutorialDone) { Save.data.tutorialDone = true; tutJustDone = true; Save.write(); gained = addCoins(CONFIG.START_COINS); }
+    if (G.level.id === TUTORIALS[TUTORIALS.length - 1].id && !Save.data.tutorialDone) { Save.data.tutorialDone = true; tutJustDone = true; Save.write(); gained = earn('tut', CONFIG.START_COINS); }
   } else if (G.daily) {
+    const first = !Daily.rec(G.daily.date)[G.daily.idx];
     gained = Daily.onSolved(G.daily, stars, G);
+    // 순위: 첫 성공만 서버에 제출 (점수가 아니라 배치·횟수·시간을 보내면 서버가 다시 계산)
+    if (first) rankP = Online.queueDaily({ date: G.daily.date, idx: G.daily.idx, placement: Engine.placedToSol(G.placed), flows: G.flows, time_ms: Math.round(G.flowMs || runMs()), hint: !!G.hintUsed });
     checkAchievements({ usedTypes: new Set(), daily: true });
   } else if (!G.custom) {
     const id = G.level.id, c = chapterOf(id), wasDone = chapterDone(c);
@@ -3675,6 +4519,7 @@ function onSuccess(r) {
     if (!wasDone && chapterDone(c)) chapterJustDone = c;
     checkAchievements({ usedTypes: new Set(Object.values(G.placed).map(p => p.type)), level: G.level });
   }
+  if (!G.custom) Online.dirty(); // 클라우드 기록 올리기 (로그인했을 때만)
   setTimeout(() => {
     if (G.phase !== 'result' || current !== 'play') return;
     const t = T(), bs = $('bigStars');
@@ -3689,6 +4534,7 @@ function onSuccess(r) {
     if (G.dailyBonus) info.push(t.dailyBonus(CONFIG.DAILY_BONUS_COINS));
     $('resultInfo').textContent = info.join(' · ');
     $('resultCoins').innerHTML = gained > 0 ? Art.coin(18) + ` +${gained}` : '';
+    showDailyRank(G.daily ? (rankP || null) : null);
     const nx = nextLevel();
     $('nextBtn').style.display = G.custom ? 'none' : '';
     $('nextBtn').textContent = tut ? (nx ? t.tutNext : t.toZone1) : G.daily ? (nx ? t.nextPuzzle : t.dailyList) : (nx ? t.next : t.list);
@@ -3805,11 +4651,12 @@ const Daily = {
     // 코인: 문제를 처음 풀 때 난이도별(중간 3, 어려움 6). 이미 받은 만큼은 빼고 줌. 3문제를 다 풀면 보너스 한 번
     const k = info.date + '#' + info.idx, want = CONFIG.DAILY_COINS[G.level.diff] || CONFIG.DAILY_COINS.medium, had = S.dailyCoins[k] || 0;
     let add = 0;
-    if (want > had) { S.dailyCoins[k] = want; add += want - had; }
+    if (want > had) S.dailyCoins[k] = want;
+    add += earn('dq:' + k, Math.max(want, had)); // 문제마다 거래 하나 (이미 받았으면 0)
     const bk = info.date + '#bonus';
-    if (a.every(Boolean) && !S.dailyCoins[bk]) { S.dailyCoins[bk] = CONFIG.DAILY_BONUS_COINS; add += CONFIG.DAILY_BONUS_COINS; G.dailyBonus = true; }
+    if (a.every(Boolean)) { S.dailyCoins[bk] = CONFIG.DAILY_BONUS_COINS; const b = earn('db:' + info.date, CONFIG.DAILY_BONUS_COINS); if (b) { add += b; G.dailyBonus = true; } }
     Save.write();
-    return addCoins(add);
+    return add;
   },
 };
 function renderDaily() {
@@ -3862,7 +4709,7 @@ const Deco = {
   buy(id) {
     const it = this.item(id);
     if (this.owned(id) || Save.data.coins < it.price) return false; // 두 번 사지 않음
-    Save.data.coins -= it.price; Save.data.ownedItems.push(id); Save.write(); updateCoins();
+    Save.data.ownedItems.push(id); if (!spend('buy:' + id, it.price)) { Save.write(); updateCoins(); }
     this.equip(id);
     checkAchievements({ usedTypes: new Set() });
     return true;
@@ -4188,7 +5035,7 @@ function checkAchievements(ctx) {
     decoAll: DECO.items.every(it => Deco.owned(it.id)),
   };
   ACH_IDS.forEach(id => { if (!A[id] && cond[id]) { A[id] = Date.now(); got.push(id); } });
-  if (got.length) { Save.write(); got.forEach(id => { addCoins(CONFIG.ACHIEVEMENT_COINS); toast(id); }); }
+  if (got.length) { Save.write(); got.forEach(id => { earn('ach:' + id, CONFIG.ACHIEVEMENT_COINS); toast(id); }); }
 }
 const toastQ = []; let toastBusy = false;
 function toast(id) { toastQ.push(id); if (!toastBusy) nextToast(); }
@@ -4278,6 +5125,7 @@ function settingRow(i) {
 function renderSettings() {
   const t = T(), box = $('settingsList'), y = box.scrollTop;
   box.innerHTML = '';
+  if (Online.usable()) accountSection(box);
   SETTINGS.forEach(g => {
     const items = g.items.filter(i => !i.show || i.show());
     if (!items.length) return;
@@ -4386,7 +5234,7 @@ function openErase() {
     p.appendChild(inp);
   }, [
     { label: t.cancel },
-    { label: t.resetBtn, cls: 'danger', ref: e => { yes = e; e.disabled = true; e.id = 'eraseYes'; }, fn: () => { if (!okWord()) return; closeOverlay('dlg'); detachPlay(); Save.erase(); afterRecordsChanged(T().erased); } },
+    { label: t.resetBtn, cls: 'danger', ref: e => { yes = e; e.disabled = true; e.id = 'eraseYes'; }, fn: () => { if (!okWord()) return; closeOverlay('dlg'); detachPlay(); Save.erase(); if (Online.loggedIn()) Online.logout(); afterRecordsChanged(T().erased); } },
   ]);
 }
 function openCredits() {
@@ -4683,12 +5531,16 @@ const ACTIONS = {
   confirmYes: () => { closeOverlay('confirm'); if (confirmCb) confirmCb(); confirmCb = null; },
   confirmNo: () => { closeOverlay('confirm'); confirmCb = null; },
   devHeads: () => show('devHeads'),
+  rank: () => { Sound.play('ui'); show('rank'); },
+  friends: () => { Sound.play('ui'); friendsFrom = current; show('friends'); },
+  rankRefresh: () => { Sound.play('ui'); renderRank(true); },
   pvClose: () => { Sound.play('ui'); closeThemePreview(); },
   edCheck, edPlay, edLoad, edClear: () => { Object.assign(ED, { sources: [], pots: [], rocks: [], slots: [], ice: [], valves: [], switches: [], fixed: [], inventory: edInv(), last: null }); $('edTipKo').value = ''; $('edTipEn').value = ''; renderEditor(); },
 };
 
 function init() {
   Save.load();
+  Online.init(); // 로그인 메일 링크에서 돌아온 열쇠를 먼저 받음 (주소 정리 전에)
   Deco.applyTheme(); Settings.applyAll();
   try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) Settings.set('calm', true); }); } catch (e) {}
   window.addEventListener('resize', () => { if (current === 'play') Scene.update(); });
@@ -4729,6 +5581,7 @@ function init() {
   });
   try { history.pushState({ mulgil: 1 }, ''); window.addEventListener('popstate', () => { handleBack(); history.pushState({ mulgil: 1 }, ''); }); } catch (e) {}
   document.addEventListener('visibilitychange', () => {
+    if (document.hidden) G.hidAt = performance.now(); else if (G.hidAt) { G.hidMs = (G.hidMs || 0) + performance.now() - G.hidAt; G.hidAt = null; } // 풀이 시간에서 백그라운드 시간 빼기
     if (document.hidden) { if (current === 'play' && (G.phase === 'flow' || G.phase === 'edit') && !overlayOpen('pause')) pauseGame(); Sound.flowStop(); Sound.suspend(); }
     else Sound.resume();
     WakeLock.update(); // 화면 꺼짐 방지: 다른 앱에 갔다 오면 다시 켬

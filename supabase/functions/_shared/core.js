@@ -13,8 +13,8 @@ const CONFIG = {
   "STARS2_MAX_FLOWS": 3,
   "HINT_STAR_CAP": 2,
   "ONLINE": {
-    "SUPABASE_URL": "",
-    "SUPABASE_KEY": "",
+    "SUPABASE_URL": "https://rfjhhtdnyuwszujqjuvj.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_xYz8PdVHtko0r2cNXG5JUA_fK6gjeTR",
     "LEAGUE_COINS": [
       10,
       6,
@@ -36,7 +36,10 @@ const CONFIG = {
       600
     ],
     "NICK_MIN": 2,
-    "NICK_MAX": 12
+    "NICK_MAX": 12,
+    "GOOGLE": false,
+    "SHARE_URL": "",
+    "REDIRECT_URL": ""
   }
 };
 // ==ENGINE START==

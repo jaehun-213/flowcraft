@@ -576,7 +576,7 @@ end $$;
 -- 참가자 3명 이상이면 1~3위 배지 + 코인(coin_grants)
 -- =====================================================================
 create or replace function public.close_week(p_week date) returns integer language plpgsql security definer set search_path = '' as $$
-declare coins jsonb := public.cfg('league_coins'); minp int := (public.cfg('league_min_players'))::int; n int;
+declare v_coins jsonb := public.cfg('league_coins'); minp int := (public.cfg('league_min_players'))::int; n int;
 begin
   if p_week + 7 > public.kst_today() then return 0; end if;           -- 아직 안 끝난 주
   insert into public.closed_weeks (week_start) values (p_week) on conflict do nothing;
@@ -590,12 +590,12 @@ begin
            count(*) over (partition by owner) cnt from league)
   insert into public.weekly_results (user_id, week_start, rank, participants, stars, coins)
   select owner, p_week, rk, cnt, stars,
-         case when cnt >= minp and rk <= 3 then coalesce((coins->>(rk - 1)::int)::int, 0) else 0 end
+         case when cnt >= minp and rk <= 3 then coalesce((v_coins->>(rk - 1)::int)::int, 0) else 0 end
   from ranked where member = owner
   on conflict do nothing;
   get diagnostics n = row_count;
   insert into public.coin_grants (user_id, id, amount)
-  select user_id, 'lg:' || p_week::text, coins from public.weekly_results where week_start = p_week and coins > 0
+  select r.user_id, 'lg:' || p_week::text, r.coins from public.weekly_results r where r.week_start = p_week and r.coins > 0
   on conflict do nothing;
   return n;
 end $$;

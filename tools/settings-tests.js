@@ -69,7 +69,7 @@ const reload = async p => { await p.reload(); await p.waitForTimeout(300); await
     const def = await p.evaluate(() => ({ s: Save.data.settings, d: Settings.defaults() }));
     ok(eq(def.s, def.d), '모든 설정 기본값으로', def);
     // 기록 지우기: '지우기'를 입력해야 눌림, 설정은 남음
-    await p.evaluate(() => { Settings.set('lang', 'ko'); Settings.set('musicVolume', 20); Save.data.coins = 50; Save.data.tutorialDone = true; Save.write(); show('settings'); });
+    await p.evaluate(() => { Settings.set('lang', 'ko'); Settings.set('musicVolume', 20); Save.data.coins = 50; Save.data.ledger = null; Save.adopt(Save.data); Save.data.tutorialDone = true; Save.write(); show('settings'); });
     await p.waitForTimeout(200);
     await p.click('button.srow[data-key=resetData]');
     ok(await p.isDisabled('#eraseYes'), '기록 지우기: 처음에는 버튼이 안 눌림');
@@ -185,7 +185,7 @@ const reload = async p => { await p.reload(); await p.waitForTimeout(300); await
     const A = await open(browser);
     await A.p.evaluate(() => {
       Settings.set('lang', 'ko');
-      const d = Save.data; d.tutorialDone = true; d.coins = 123;
+      const d = Save.data; d.tutorialDone = true; d.coins = 123; d.ledger = null; // (거래 기록 없는 예전 기록처럼: 불러올 때 잔액에 맞춰 거래가 만들어짐)
       ['1-1', '1-2', '1-3', '2-4', '5-1'].forEach((id, i) => d.stages[id] = { cleared: true, stars: 1 + i % 3, minFlows: 1 + i, hintUsed: false, noHint: true });
       d.stageCoins = { '1-1': 1, '1-2': 2 }; d.ach = { firstSplit: 1, ch1: 1 }; d.counters.oneShot = 3;
       d.ownedItems = ['th_deep', 'fx_particles', 'cap_hex', '용 테스트 한글']; d.equipped = { water: 'fx_particles', win: 'win_glow', theme: 'th_deep', cap: 'cap_hex' };
@@ -204,7 +204,7 @@ const reload = async p => { await p.reload(); await p.waitForTimeout(300); await
     ok(require('fs').readFileSync(fpath, 'utf8').trim() === code, '파일로 저장한 내용 = 코드', dl.suggestedFilename());
 
     const B = await open(browser); // 다른 브라우저(저장소가 따로)
-    await B.p.evaluate(() => { Settings.set('lang', 'en'); Settings.set('musicVolume', 10); Save.data.coins = 7; Save.write(); show('settings'); });
+    await B.p.evaluate(() => { Settings.set('lang', 'en'); Settings.set('musicVolume', 10); Save.data.coins = 7; Save.data.ledger = null; Save.adopt(Save.data); Save.write(); show('settings'); });
     await B.p.waitForTimeout(200);
     const bBefore = await B.p.evaluate(() => JSON.parse(JSON.stringify(Save.data)));
     // 한 글자 바꾸기 → 거부 (앞부분, 검사값, 내용 여러 곳, 끝 글자)
