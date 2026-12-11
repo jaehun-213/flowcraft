@@ -14,6 +14,7 @@ const site = {
   SUPABASE_KEY: arg('--key') || pick(/SUPABASE_KEY:\s*'([^']*)'/),
   CONTACT_EMAIL: pick(/CONTACT_EMAIL:\s*'([^']*)'/),
   DELETE_URL: 'delete-account.html',
+  EMAIL_LOGIN: arg('--email') || pick(/EMAIL:\s*(true|false),/) || 'false',
 };
 if (/sb_secret|service_role/.test(site.SUPABASE_KEY)) { console.error('비밀 키는 웹에 넣을 수 없어요. 공개 키(publishable)를 쓰세요.'); process.exit(1); }
 const fill = (s, none = '') => s.replace(/\{\{(\w+)\}\}/g, (m, k) => k === 'CONTACT_EMAIL' && !site[k] ? none : (site[k] ?? m));
@@ -52,7 +53,9 @@ ${md(fill(fs.readFileSync(path.join(root, 'docs/privacy.md'), 'utf8'), '(준비 
 `;
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(path.join(out, 'index.html'), game);
+// 검사용으로 주소를 바꿨으면 게임에도 같은 주소를 넣음
+const gameOut = arg('--url') ? game.replace(/SUPABASE_URL:\s*'[^']*'/, `SUPABASE_URL: '${site.SUPABASE_URL}'`).replace(/SUPABASE_KEY:\s*'[^']*'/, `SUPABASE_KEY: '${site.SUPABASE_KEY}'`) : game;
+fs.writeFileSync(path.join(out, 'index.html'), gameOut);
 fs.writeFileSync(path.join(out, 'privacy.html'), privacy);
 fs.writeFileSync(path.join(out, 'delete-account.html'), fill(fs.readFileSync(path.join(root, 'web/delete-account.html'), 'utf8')));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');

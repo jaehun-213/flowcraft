@@ -28,7 +28,12 @@
   <h1 id="t-title">Flowcraft 계정 삭제</h1>
   <p id="t-intro">게임 계정과 서버에 저장된 모든 정보(닉네임, 게임 기록, 친구, 순위 점수, 신고 기록)를 지웁니다. 되돌릴 수 없습니다. 기기에 저장된 게임 기록은 남습니다.</p>
 
-  <div class="card" id="step1">
+  <div class="card" id="stepG">
+    <button id="googleBtn" style="background:#fff;color:#1f1f1f">Google로 로그인</button>
+    <div class="msg" id="msgG"></div>
+  </div>
+
+  <div class="card hide" id="step1">
     <label for="email" id="t-email">계정 이메일 주소</label>
     <input id="email" type="email" autocomplete="email" inputmode="email">
     <button id="sendBtn">로그인 코드 받기</button>
@@ -55,16 +60,16 @@
   <p style="margin-top:28px;font-size:13px"><a href="privacy.html" id="t-privacy">개인정보 처리방침</a><span id="contactLine"></span></p>
 </main>
 <script>
-const SITE = { url: '{{SUPABASE_URL}}', key: '{{SUPABASE_KEY}}', contact: '{{CONTACT_EMAIL}}' };
+const SITE = { url: '{{SUPABASE_URL}}', key: '{{SUPABASE_KEY}}', contact: '{{CONTACT_EMAIL}}', email: '{{EMAIL_LOGIN}}' === 'true' };
 const T = {
   ko: { title: 'Flowcraft 계정 삭제', intro: document.getElementById('t-intro').textContent, email: '계정 이메일 주소', send: '로그인 코드 받기',
     sent: '코드를 보냈어요. 메일함(스팸함 포함)을 확인하세요.', code: '메일로 받은 6자리 코드', verify: '확인', who: e => `${e} 계정으로 로그인했어요.`,
-    confirm: '지우려면 "삭제"를 입력하세요', del: '계정 영구 삭제', done: '계정과 서버의 모든 정보를 지웠어요.', privacy: '개인정보 처리방침',
+    confirm: '지우려면 "삭제"를 입력하세요', del: '계정 영구 삭제', done: '계정과 서버의 모든 정보를 지웠어요.', privacy: '개인정보 처리방침', google: 'Google로 로그인', who2: '로그인했어요.',
     badEmail: '이메일 주소를 확인해 주세요.', badCode: '코드가 맞지 않거나 시간이 지났어요.', fail: '잠시 뒤 다시 해 주세요.', contact: ' · 문의: ', word: '삭제', lang: 'English' },
   en: { title: 'Delete your Flowcraft account', intro: 'This deletes your game account and everything stored on our server (nickname, progress, friends, ranking scores, reports). It cannot be undone. Progress saved on your device stays.',
     email: 'Account email address', send: 'Send sign-in code', sent: 'Code sent. Check your inbox (and spam folder).', code: '6-digit code from the email', verify: 'Confirm',
     who: e => `Signed in as ${e}.`, confirm: 'Type "delete" to confirm', del: 'Delete account permanently', done: 'Your account and all server data were deleted.',
-    privacy: 'Privacy policy', badEmail: 'Please check the email address.', badCode: 'The code is wrong or expired.', fail: 'Please try again in a moment.', contact: ' · Contact: ', word: 'delete', lang: '한국어' }
+    privacy: 'Privacy policy', google: 'Sign in with Google', who2: 'Signed in.', badEmail: 'Please check the email address.', badCode: 'The code is wrong or expired.', fail: 'Please try again in a moment.', contact: ' · Contact: ', word: 'delete', lang: '한국어' }
 };
 let lang = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
 if (/[?&]lang=en/.test(location.search)) lang = 'en';
@@ -75,7 +80,8 @@ function paint() {
   $('t-title').textContent = t.title; $('t-intro').textContent = t.intro; $('t-email').textContent = t.email; $('sendBtn').textContent = t.send;
   $('t-code').textContent = t.code; $('verifyBtn').textContent = t.verify; $('t-confirm').textContent = t.confirm; $('deleteBtn').textContent = t.del;
   $('t-done').textContent = t.done; $('t-privacy').textContent = t.privacy; $('langBtn').textContent = t.lang;
-  $('t-who').textContent = who ? t.who(who) : '';
+  $('googleBtn').textContent = t.google;
+  $('t-who').textContent = token ? (who ? t.who(who) : t.who2) : '';
   $('contactLine').textContent = SITE.contact && !SITE.contact.startsWith('{{') ? t.contact + SITE.contact : '';
   checkConfirm();
 }
@@ -90,6 +96,27 @@ function checkConfirm() {
   const v = $('confirm').value.trim().toLowerCase();
   $('deleteBtn').disabled = !(v === '삭제' || v === 'delete');
 }
+function signedIn() {
+  ['stepG', 'step1', 'step2'].forEach(id => $(id).classList.add('hide')); $('step3').classList.remove('hide'); paint();
+}
+// 구글 로그인: Supabase 로 갔다가 이 페이지로 돌아오면 주소 # 뒤에 토큰이 붙어 옴
+$('googleBtn').onclick = () => {
+  const back = location.origin + location.pathname + (lang === 'en' ? '?lang=en' : '');
+  location.href = SITE.url + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back);
+};
+(async () => {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.get('access_token') && !h.get('error')) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!h.get('access_token')) { $('msgG').textContent = h.get('error_description') || T[lang].fail; return; }
+  token = h.get('access_token');
+  try {
+    const r = await fetch(SITE.url + '/auth/v1/user', { headers: { apikey: SITE.key, Authorization: 'Bearer ' + token } });
+    const u = await r.json(); who = (u && u.email) || '';
+  } catch (_) {}
+  signedIn();
+})();
+if (SITE.email) $('step1').classList.remove('hide');
 $('langBtn').onclick = e => { e.preventDefault(); lang = lang === 'ko' ? 'en' : 'ko'; paint(); };
 $('confirm').oninput = checkConfirm;
 $('sendBtn').onclick = async () => {
@@ -112,7 +139,7 @@ $('verifyBtn').onclick = async () => {
     const r = await call('/auth/v1/verify', { email, token: code, type: 'email' });
     if (r.ok && r.data && r.data.access_token) {
       token = r.data.access_token; who = email;
-      $('step1').classList.add('hide'); $('step2').classList.add('hide'); $('step3').classList.remove('hide'); paint();
+      signedIn();
     } else $('msg2').textContent = T[lang].badCode;
   } catch (_) { $('msg2').textContent = T[lang].fail; }
   $('verifyBtn').disabled = false;

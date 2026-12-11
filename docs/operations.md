@@ -13,8 +13,8 @@
 4. **로그인 주소 등록** (Authentication → URL Configuration)
    - Site URL: `https://jaehun-213.github.io/flowcraft/`
    - Redirect URLs: `https://jaehun-213.github.io/flowcraft/**`
-5. **메일 발송(SMTP)**: 아래 3절.
-6. **메일 내용(템플릿)**: Authentication → Emails → Templates 에서 *Magic Link* 와 *Confirm signup* 두 개를
+5. **구글 로그인**: docs/google-login.md (재훈 결정 2026-12-11: 로그인은 구글만, CONFIG.ONLINE.EMAIL false).
+6. (이메일 코드 로그인을 다시 켤 때만) 메일 발송 3절 + **메일 내용(템플릿)**: Authentication → Emails → Templates 에서 *Magic Link* 와 *Confirm signup* 두 개를
    `supabase/templates/magic_link.html`, `confirmation.html` 내용으로 바꾸기. 제목: `Flowcraft 로그인 코드 / Sign-in code`.
    (코드 `{{ .Token }}` 이 들어 있어야 게임에서 6자리 코드로 로그인할 수 있어요. 무료 새 프로젝트는 SMTP 를 연결해야 템플릿을 바꿀 수 있음)
 7. **메일 요청 제한** (Authentication → Rate Limits): 이메일 보내기 시간당 30 → 필요하면 100 정도로.
@@ -42,7 +42,7 @@ update public.app_config set value = '[12, 8, 4]' where key = 'league_coins';
 ```
 게임 화면 쪽 같은 숫자는 `game.html` 의 `CONFIG.ONLINE` 에도 있으니 둘 다 바꾸세요. 금칙어는 `banned_words` 표 (`insert into public.banned_words values ('새단어');`).
 
-## 3. 메일 발송 (Gmail 로 SMTP 연결)
+## 3. 메일 발송 (Gmail 로 SMTP 연결) — 이메일 코드 로그인을 켤 때만
 
 Supabase 기본 메일은 **팀원 주소에만, 시간당 2통**이라 실제 플레이어는 로그인 메일을 못 받습니다. 게임 전용 Gmail 을 연결하세요.
 
@@ -80,7 +80,7 @@ delete from public.reports where target = (select user_id from public.profiles w
 ## 6. 계정 삭제 요청
 
 플레이어가 직접 지울 수 있습니다: 게임 설정 → 계정 → 계정 삭제, 또는 웹 `https://jaehun-213.github.io/flowcraft/delete-account.html`.
-메일로 요청이 오면 Authentication → Users 에서 그 이메일을 찾아 **Delete user**. 관련 정보는 모두 함께 지워집니다.
+메일(gamedev0213@gmail.com)로 요청이 오면 Authentication → Users 에서 그 이메일을 찾아 **Delete user**. 관련 정보는 모두 함께 지워집니다.
 
 ## 7. 무료 요금제 한도와 일시 정지
 

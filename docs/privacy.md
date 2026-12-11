@@ -9,7 +9,7 @@ Flowcraft(이하 "게임")는 로그인 없이도 모든 퍼즐을 즐길 수 �
 ### 1. 모으는 정보
 | 정보 | 언제 | 왜 |
 |---|---|---|
-| 이메일 주소 또는 구글 계정 식별자 | 로그인할 때 | 로그인, 같은 사람인지 확인 |
+| 구글 계정 식별자와 이메일 주소 (구글 로그인) | 로그인할 때 | 로그인, 같은 사람인지 확인 |
 | 닉네임, 4자리 태그, 아바타(게임 안 꾸미기 중 고름) | 처음 로그인할 때, 바꿀 때 | 친구·순위에 이름 보여 주기 |
 | 게임 기록(깬 판, 별, 코인 거래, 꾸미기, 업적, 오늘의 퍼즐 결과) | 판을 깨거나 살 때 | 여러 기기에서 같은 기록 쓰기 |
 | 오늘의 퍼즐 제출(날짜, 문제 번호, 조각 놓은 자리, 흘린 횟수, 풀이 시간, 힌트 사용) | 오늘의 퍼즐을 풀었을 때 | 점수 확인, 친구 순위·주간 리그 |
@@ -37,8 +37,7 @@ Flowcraft(이하 "게임")는 로그인 없이도 모든 퍼즐을 즐길 수 �
 
 ### 5. 맡기는 곳 (처리 위탁)
 - Supabase Inc.: 로그인·데이터베이스·서버 함수 (서버 위치: 프로젝트 지역).
-- 메일 발송: 로그인 코드 메일 발송 서비스.
-- 구글 로그인을 쓰면 Google LLC.
+- Google LLC: 구글 로그인.
 
 ### 6. 만 14세 미만
 만 14세 미만은 로그인 기능을 쓸 수 없습니다(로그인 없이 게임은 가능).
@@ -55,7 +54,7 @@ You can play every puzzle in Flowcraft without signing in. We collect the inform
 ### 1. What we collect
 | Information | When | Why |
 |---|---|---|
-| Email address or Google account ID | Sign-in | Sign-in, recognizing you |
+| Google account ID and email address (Google sign-in) | Sign-in | Sign-in, recognizing you |
 | Nickname, 4-digit tag, avatar (chosen from in-game items) | First sign-in, when changed | Showing your name to friends and in rankings |
 | Game progress (cleared stages, stars, coin transactions, items, achievements, daily puzzle results) | When you clear or buy | Same progress on all your devices |
 | Daily puzzle submissions (date, puzzle number, piece placement, flows, solve time, hint use) | When you solve a daily puzzle | Score checking, friend rankings, weekly league |
@@ -83,8 +82,7 @@ We do not collect contacts, photos, location or advertising IDs. There are no pa
 
 ### 5. Service providers
 - Supabase Inc.: sign-in, database, server functions.
-- An email delivery service for sign-in codes.
-- Google LLC, if you use Google sign-in.
+- Google LLC: Google sign-in.
 
 ### 6. Children under 14
 People under 14 cannot use sign-in (the game itself works without it).

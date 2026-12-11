@@ -1,7 +1,7 @@
 # 구글 로그인 켜기 (10단계)
 
-지금 게임은 **이메일 6자리 코드 로그인**만 켜져 있습니다. 구글 로그인은 코드가 이미 들어 있고 `CONFIG.ONLINE.GOOGLE` 이 `false` 라 버튼만 숨겨져 있습니다.
-아래를 다 한 뒤 `GOOGLE: true` 로 바꾸면 로그인 창에 "Google로 계속하기" 버튼이 나옵니다.
+재훈 결정(2026-12-11): 로그인은 **구글만** (`CONFIG.ONLINE.GOOGLE: true`, `EMAIL: false`). 이메일 코드 로그인 코드는 남아 있어 `EMAIL: true` + 메일 발송(운영 문서 3절)으로 다시 켤 수 있음.
+아래 1·2를 해야 "Google로 계속하기" 버튼이 실제로 동작합니다. 웹 계정 삭제 페이지도 같은 구글 로그인을 씁니다.
 (출처: https://supabase.com/docs/guides/auth/social-login/auth-google)
 
 ## 1. Google Cloud 에서 (약 10분)
@@ -21,7 +21,7 @@
 3. Authentication → URL Configuration 의 Redirect URLs 에 `https://jaehun-213.github.io/flowcraft/**` 가 있는지 확인 (운영 문서 0절에서 넣은 것)
 
 ## 3. 게임에서
-`game.html` 의 `CONFIG.ONLINE.GOOGLE` 을 `true` 로 → main 에 올리면 자동 배포.
+이미 켜져 있음 (`GOOGLE: true`).
 게임은 구글 로그인 후 같은 페이지로 돌아와 주소 뒤의 토큰을 읽어 로그인합니다 (이메일 링크 로그인과 같은 방식).
 처음 로그인한 구글 계정도 이메일 로그인과 똑같이 14세 확인·닉네임 정하기 화면이 나옵니다.
 

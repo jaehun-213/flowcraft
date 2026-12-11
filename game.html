@@ -619,7 +619,8 @@ const CONFIG = {
     RANK_CACHE_SEC: 30,         // 순위 화면은 이 시간 동안 다시 불러오지 않음
     SYNC_RETRY_SEC: [5, 30, 120, 600], // 올리기 실패 시 다시 시도하는 간격(초). 마지막 값 계속
     NICK_MIN: 2, NICK_MAX: 12,  // 닉네임 길이
-    GOOGLE: false,              // 구글 로그인 버튼 보이기 (Supabase 에 구글 로그인을 설정한 뒤 true)
+    GOOGLE: true,               // 구글 로그인 버튼 보이기 (재훈 결정 2026-12-11: 구글 로그인만)
+    EMAIL: false,               // 이메일 6자리 코드 로그인 보이기 (켜려면 Supabase 에 메일 발송(SMTP) 연결 필요, docs/operations.md 3절)
     SHARE_URL: 'https://jaehun-213.github.io/flowcraft/',              // 친구 코드 공유 링크의 주소 (비면 지금 페이지 주소). 예: https://아이디.github.io/flowcraft/
     REDIRECT_URL: '',           // 로그인 메일 링크·구글 로그인 뒤 돌아올 주소 (비면 지금 페이지 주소)
   },
@@ -2391,6 +2392,7 @@ function openLogin() {
   dialog(t.loginTitle, p => {
     p.appendChild(hEl('div', 'dtext', t.loginText));
     if (CONFIG.ONLINE.GOOGLE) { const g = hEl('button', 'gbtn', t.google); g.id = 'googleBtn'; g.onclick = () => { Sound.play('ui'); Net.google(); }; p.appendChild(g); }
+    if (!CONFIG.ONLINE.EMAIL) { err = hEl('div', 'derr'); p.appendChild(err); return; }
     em = hEl('input'); em.type = 'email'; em.id = 'loginEmail'; em.placeholder = t.email; em.autocomplete = 'email'; em.setAttribute('inputmode', 'email'); p.appendChild(em);
     sendBtn = hEl('button', 'primary', t.sendCode); sendBtn.id = 'sendCodeBtn'; sendBtn.onclick = () => { Sound.play('ui'); send(); }; p.appendChild(sendBtn);
     step2 = hEl('div', 'step2'); step2.style.display = 'none';

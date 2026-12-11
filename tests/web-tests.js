@@ -5,7 +5,7 @@ const path = require('path'), fs = require('fs');
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const root = path.join(__dirname, '..');
 (async () => {
-  execSync(`node tools/build-web.js --url ${L.URL} --key ${L.KEY}`, { cwd: root });
+  execSync(`node tools/build-web.js --url ${L.URL} --key ${L.KEY} --email true`, { cwd: root });
   const srv = spawn('python3', ['-m', 'http.server', '8091', '--bind', '127.0.0.1'], { cwd: path.join(root, '_site'), stdio: 'ignore' });
   await L.sleep(700);
   const shots = path.join(root, 'docs/online-shots'); fs.mkdirSync(shots, { recursive: true });
@@ -51,6 +51,24 @@ const root = path.join(__dirname, '..');
     L.ok(L.sql(`select count(*) from public.profiles where user_id='${u.id}'`) === '0', '프로필도 함께 지워짐');
     L.ok(errs.length === 0, '페이지 오류 없음', errs);
 
+    // 구글 로그인으로 돌아온 경우 (주소 # 뒤 토큰) → 바로 삭제 단계
+    const gmail = `webg${Date.now()}@test.local`;
+    const g2 = await L.signIn(gmail);
+    const gp = await browser.newPage({ locale: 'ko-KR' });
+    await gp.goto('http://127.0.0.1:8091/delete-account.html#access_token=' + g2.token + '&token_type=bearer');
+    await gp.waitForSelector('#step3:not(.hide)', { timeout: 8000 });
+    L.ok((await gp.textContent('#t-who')).includes(gmail), '구글 로그인 후 돌아오면 계정 이메일 표시');
+    L.ok(!(await gp.url()).includes('access_token'), '주소에서 토큰 지움');
+    await gp.fill('#confirm', '삭제'); await gp.click('#deleteBtn');
+    await gp.waitForSelector('#done:not(.hide)', { timeout: 10000 });
+    L.ok(L.sql(`select count(*) from auth.users where email='${gmail}'`) === '0', '구글 경로로도 계정 삭제됨');
+    // 구글 버튼은 Supabase 구글 로그인 주소로 보냄
+    const bp = await browser.newPage();
+    await bp.goto('http://127.0.0.1:8091/delete-account.html');
+    let went = '';
+    await bp.route('**/auth/v1/authorize**', r => { went = r.request().url(); r.fulfill({ status: 200, body: 'ok' }); });
+    await bp.click('#googleBtn'); await L.sleep(800);
+    L.ok(/provider=google/.test(went) && /redirect_to=.*delete-account\.html/.test(decodeURIComponent(went)), '구글 버튼 → 구글 로그인 주소', went);
     // 영어
     const en = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 780 } });
     await en.goto('http://127.0.0.1:8091/delete-account.html');
@@ -70,6 +88,19 @@ const root = path.join(__dirname, '..');
     const gm = await browser.newPage();
     await gm.goto('http://127.0.0.1:8091/index.html');
     L.ok(await gm.evaluate(() => typeof CONFIG === 'object' && CONFIG.VERSION), '게임 index.html 열림');
+    // 게임: 구글 로그인만 (이메일 칸 없음)
+    const lg = await gm.evaluate(() => { CONFIG.ONLINE.EMAIL = false; openLogin(); return { g: !!document.getElementById('googleBtn'), e: !!document.getElementById('loginEmail') }; });
+    L.ok(lg.g && !lg.e, '게임 로그인 창: 구글 버튼만', lg);
+    let gw = '';
+    await gm.route('**/auth/v1/authorize**', r => { gw = r.request().url(); r.fulfill({ status: 200, body: 'ok' }); });
+    await gm.click('#googleBtn'); await L.sleep(800);
+    L.ok(/provider=google/.test(gw) && /redirect_to=http:\/\/127\.0\.0\.1:8091\/index\.html/.test(decodeURIComponent(gw)), '게임 구글 버튼 → 구글 로그인, 돌아올 주소는 게임', gw);
+    // 구글에서 돌아오면(# 뒤 토큰) 로그인되고 처음 로그인 창(14세·닉네임)
+    const gu = await L.signIn(`gameg${Date.now()}@test.local`);
+    const g3 = await browser.newPage();
+    await g3.goto('http://127.0.0.1:8091/index.html#access_token=' + gu.token + '&refresh_token=' + gu.refresh + '&expires_in=3600&token_type=bearer');
+    await g3.waitForSelector('#nickInput', { timeout: 10000 });
+    L.ok(await g3.evaluate(() => Online.loggedIn() && !location.hash), '구글에서 돌아오면 로그인됨, 주소 토큰 지움');
   } finally { await browser.close(); srv.kill(); execSync('node tools/build-web.js', { cwd: root }); }
   const r = L.result(); console.log(`\n웹 페이지 테스트: 통과 ${r.pass} / 실패 ${r.fail}`); if (r.fail) { console.log(r.fails); process.exit(1); }
 })().catch(e => { console.error(e); process.exit(1); });

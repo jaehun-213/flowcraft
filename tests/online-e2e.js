@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, '..'), SHOTS = path.join(ROOT, 'docs', 'online
 fs.mkdirSync(SHOTS, { recursive: true });
 // 테스트용 게임: 서버 주소만 로컬 Supabase 로 바꿈
 let html = fs.readFileSync(path.join(ROOT, 'game.html'), 'utf8');
-html = html.replace(/SUPABASE_URL: '[^']*'/, `SUPABASE_URL: '${L.URL}'`).replace(/SUPABASE_KEY: '[^']*'/, `SUPABASE_KEY: '${L.KEY}'`).replace(/OPENING_SEC: [\d.]+/, 'OPENING_SEC: 0');
+html = html.replace(/SUPABASE_URL: '[^']*'/, `SUPABASE_URL: '${L.URL}'`).replace(/SUPABASE_KEY: '[^']*'/, `SUPABASE_KEY: '${L.KEY}'`).replace(/OPENING_SEC: [\d.]+/, 'OPENING_SEC: 0').replace('EMAIL: false,', 'EMAIL: true,');
 const srv = http.createServer((q, s) => { if (q.url.startsWith('/game.html')) { s.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); s.end(html); } else { s.writeHead(404); s.end(); } }).listen(8080, '127.0.0.1');
 const GAME = 'http://127.0.0.1:8080/game.html';
 const stamp = Date.now().toString(36);
