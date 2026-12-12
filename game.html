@@ -69,7 +69,7 @@ button:disabled { opacity: .35; cursor: default; }
 @keyframes glow { 50% { box-shadow: 0 0 14px rgba(62,230,208,.35); } }
 
 /* 플레이 */
-#play { padding: 8px 10px 12px; }
+#play { padding: 8px 10px 12px; touch-action: none; overscroll-behavior: none; } /* 플레이 화면은 스크롤할 곳이 없음: 끌기를 브라우저가 스크롤·주소창 숨기기로 가로채지 않게 */
 .pbar { display: flex; align-items: center; gap: 6px; }
 .pbar .stage { word-break: keep-all; flex: 1; font-size: calc(18px * var(--fs, 1)); font-weight: 600; letter-spacing: 1px; }
 .pbtn { width: 52px; height: 52px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: calc(10px * var(--fs, 1)); }
@@ -2538,7 +2538,7 @@ async function renderRank(force) {
   tabs.innerHTML = '';
   t.tabs.forEach((lab, i) => { const b = hEl('button', i === rankTab ? 'sel' : null, lab); b.setAttribute('aria-pressed', String(i === rankTab)); b.onclick = () => { Sound.play('ui'); rankTab = i; renderRank(); }; tabs.appendChild(b); });
   $('rankTitle').textContent = t.rank;
-  $('rankFriendsBtn').style.display = Online.ready() ? '' : 'none';
+  $('rankFriendsBtn').textContent = t.friends; $('rankFriendsBtn').style.display = Online.ready() ? '' : 'none';
   box.innerHTML = '';
   if (!Online.ready()) {
     const w = hEl('div', 'empty'); w.appendChild(hEl('div', 'dtext', Net.sandboxed() ? t.sandbox : t.rankLoginText));
@@ -5591,6 +5591,8 @@ function init() {
     WakeLock.update(); // 화면 꺼짐 방지: 다른 앱에 갔다 오면 다시 켬
   });
   // 물이 흐르는 동안 플레이 화면 아무 곳이나 한 번 누르면 빨리 감기 (위쪽 버튼 제외)
+  // 끄는 동안에는 브라우저 기본 동작(스크롤·당겨서 새로고침·주소창 접기)을 막음. 휴대폰에서 화면이 갑자기 커지던 문제
+  document.addEventListener('touchmove', e => { if (press.drag || (current === 'play' && press.id !== null)) e.preventDefault(); }, { passive: false });
   $('play').addEventListener('pointerdown', e => { if (G.phase === 'flow' && !e.target.closest('button')) fastForward(); });
   window.addEventListener('blur', () => { if (current === 'play' && G.phase === 'flow') pauseGame(); });
   show('title');
