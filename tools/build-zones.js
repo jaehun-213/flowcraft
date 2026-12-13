@@ -11,7 +11,7 @@ const PRACTICE = {
   6: { w: 4, h: 5, sources: [{ col: 1 }], pots: [{ col: 0, target: 4 }, { col: 2, target: 4 }], rocks: [], ice: [[3, 0, 2], [3, 2, 1]], slots: [[1, 1], [2, 3]], inventory: { split: 1 }, solution: [{ cell: [1, 1], piece: 'split' }],
     tip: { ko: '얼음: 물이 모자라면 막혀요. 금 1줄은 2, 금 2줄은 4 이상이면 녹아요', en: 'Ice blocks weak flows. 1 crack melts at 2, 2 cracks at 4' } },
   8: { w: 4, h: 5, sources: [{ col: 0 }, { col: 2, color: 'purple' }], pots: [{ col: 0, target: 8 }, { col: 1, target: 8, color: 'purple' }], rocks: [], slots: [[1, 2], [2, 0]], inventory: { trough: 1 }, solution: [{ cell: [1, 2], piece: 'trough', dir: 'left' }],
-    tip: { ko: '화분은 테두리와 같은 색 물만 받아요. 두 색이 만나면 섞여서 실패', en: 'Capsules take only their own color. Colors must never meet' } },
+    tip: { ko: '화분은 테두리와 같은 색 물만 받아요. 두 색이 만나면 섞여서 실패', en: 'Capsules take only their own color. If two colors meet, they mix and the stage fails' } },
   9: { w: 4, h: 5, sources: [{ col: 1 }], pots: [{ col: 0, target: 4 }, { col: 2, target: 4 }], rocks: [], valves: [[2, 2, 0]], switches: [[2, 0, 0]], slots: [[1, 1], [0, 3]], inventory: { split: 1 }, solution: [{ cell: [1, 1], piece: 'split' }],
     tip: { ko: '물이 스위치를 지나면 같은 모양의 밸브가 열려요', en: 'Water through a switch opens the valve with the same shape' } },
 };

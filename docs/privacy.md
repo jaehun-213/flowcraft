@@ -57,7 +57,7 @@ You can play every puzzle in Flowcraft without signing in. We collect the inform
 | Google account ID and email address (Google sign-in) | Sign-in | Sign-in, recognizing you |
 | Nickname, 4-digit tag, avatar (chosen from in-game items) | First sign-in, when changed | Showing your name to friends and in rankings |
 | Game progress (cleared stages, stars, coin transactions, items, achievements, daily puzzle results) | When you clear or buy | Same progress on all your devices |
-| Daily puzzle submissions (date, puzzle number, piece placement, flows, solve time, hint use) | When you solve a daily puzzle | Score checking, friend rankings, weekly league |
+| Daily puzzle submissions (date, puzzle number, piece placement, water releases, solve time, hint use) | When you solve a daily puzzle | Score checking, friend rankings, weekly league |
 | Friends, friend requests, blocked players | When you use friends | Friends feature |
 | Reports (who reported whom) | When you report a nickname | Hiding bad nicknames |
 | Last seen time | When you open the game | Shown to friends |
